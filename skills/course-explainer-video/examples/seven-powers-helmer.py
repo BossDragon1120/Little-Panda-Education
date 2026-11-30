@@ -224,32 +224,27 @@ def s_equation(d, t):
     big(d, t, 4.6, 1170, 'NO BARRIER?', 84)
     big(d, t, 5.0, 1280, 'THE EDGE WON’T LAST.', 84, hl=True)
 
-def power_scene(n, name, benefit, barrier, example, dg):
+def power_scene(n, name, benefit, barrier, dg):
     def s(d, t):
         tag(d, t, 0.0, X0, 480, f'POWER {n} OF 7')
         big(d, t, 0.1, 548, name, 80)
         dg(d, t)
         for i, (k, v, st) in enumerate([('BENEFIT', benefit, 1.0), ('BARRIER', barrier, 1.8)]):
-            a = prog(t, st, 0.35); y = 1062 + i * 140
+            a = prog(t, st, 0.35); y = 1095 + i * 160
             if a > 0:
-                d.rectangle((X0, y + 4, X0 + 150, y + 40), fill=C(YEL if k == 'BENEFIT' else INK, a))
-                T(d, (X0 + 75, y + 22), k, M(20, 800), INK if k == 'BENEFIT' else WH, a, 'mm')
-            for j, ln in enumerate(wrap(v, S(34, 800), X1 - X0 - 175)[:2]): T(d, (X0 + 172, y + j * 42 + (1 - a) * 12), ln, S(34, 800), INK, a)
-        a = prog(t, 2.6, 0.35); y = 1352
-        if a > 0:
-            d.rectangle((X0, y, X1, y + 82), fill=C(INK, a))
-            T(d, (X0 + 24, y + 41), 'EXAMPLE', M(22, 800), YEL, a, 'lm')
-            T(d, (X0 + 168, y + 41), example, fit(lambda z: S(z, 800), example, X1 - X0 - 190, 32), WH, a, 'lm')
+                d.rectangle((X0, y + 4, X0 + 160, y + 44), fill=C(YEL if k == 'BENEFIT' else INK, a))
+                T(d, (X0 + 80, y + 24), k, M(22, 800), INK if k == 'BENEFIT' else WH, a, 'mm')
+            for j, ln in enumerate(wrap(v, S(38, 800), X1 - X0 - 185)[:2]): T(d, (X0 + 185, y + j * 46 + (1 - a) * 12), ln, S(38, 800), INK, a)
     s.__name__ = f's_power{n}'; return s
 
 POWERS = [
-    ('SCALE ECONOMIES', 'The more you sell, the less each one costs.', 'A small rival pays far more per customer to catch up.', 'Netflix: each show’s cost is shared by 300M+ members', dg_scale),
-    ('NETWORK ECONOMIES', 'Every new member makes it more useful for everyone.', 'A rival can’t match it without the crowd.', 'LinkedIn: the recruiters are already there', dg_network),
-    ('COUNTER-POSITIONING', 'A new business model that works better.', 'The leader won’t copy it, because copying hurts its own profits.', 'Vanguard’s cheap index funds vs. Fidelity', dg_counter),
-    ('SWITCHING COSTS', 'Customers stay, even when prices go up.', 'Leaving costs them time, money or data.', 'SAP: software that runs the whole company', dg_switch),
-    ('BRANDING', 'People pay more for the same kind of product.', 'Trust takes years to build.', 'Tiffany: a similar diamond, a higher price', dg_brand),
-    ('CORNERED RESOURCE', 'You get first dibs on something everyone wants.', 'You own it or control it, so rivals can’t have it.', 'Pixar’s Brain Trust · drug patents', dg_corner),
-    ('PROCESS POWER', 'Your way of working makes it cheaper or better.', 'It takes years to copy, even when rivals can see it.', 'Toyota and its famous production system', dg_process),
+    ('SCALE ECONOMIES', 'The more you sell, the less each one costs.', 'A small rival pays far more per customer to catch up.', dg_scale),
+    ('NETWORK ECONOMIES', 'Every new member makes it more useful for everyone.', 'A rival can\u2019t match it without the crowd.', dg_network),
+    ('COUNTER-POSITIONING', 'A new business model that works better.', 'The leader won\u2019t copy it, because copying hurts its own profits.', dg_counter),
+    ('SWITCHING COSTS', 'Customers stay, even when prices go up.', 'Leaving costs them time, money or data.', dg_switch),
+    ('BRANDING', 'People pay more for the same kind of product.', 'Trust takes years to build.', dg_brand),
+    ('CORNERED RESOURCE', 'You get first dibs on something everyone wants.', 'You own it or control it, so rivals can\u2019t have it.', dg_corner),
+    ('PROCESS POWER', 'Your way of working makes it cheaper or better.', 'It takes years to copy, even when rivals can see it.', dg_process),
 ]
 
 STAGES = [('ORIGIN', 'just starting', ['COUNTER-POSITIONING', 'CORNERED RESOURCE']),
