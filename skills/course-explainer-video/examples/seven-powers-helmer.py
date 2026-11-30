@@ -194,11 +194,15 @@ def dg_process(d, t):
 # ---------- scenes ----------
 def s_hook(d, t):
     rise(d, t, 0.0, (X0, 482), 'THE 7 POWERS · HAMILTON HELMER', M(28, 800), INK, dist=12)
-    big(d, t, 0.25, 560, 'NETFLIX SPENDS', 104)
-    big(d, t, 0.55, 700, 'ABOUT $18 BILLION', 104, hl=True)
-    big(d, t, 0.85, 840, 'A YEAR ON SHOWS.', 104)
-    para(d, t, 1.9, X0, 1060, 'Why does that make it harder to beat, not easier?', G(62), INK, X1 - X0, 84)
-    rise(d, t, 2.6, (X0, 1395), 'Netflix’s planned 2025 content spend', S(24, 600), GREY, dist=8)
+    sz = fit(G, 'ON TOP FOR DECADES?', X1 - X0 - 20, 112).size   # one size for all three lines
+    big(d, t, 0.25, 580, 'WHY DO SOME', sz)
+    big(d, t, 0.55, 685, 'COMPANIES STAY', sz)
+    big(d, t, 0.85, 790, 'ON TOP FOR DECADES?', sz, hl=True)
+    para(d, t, 1.9, X0, 960, 'One business book says there are only 7 ways. Here they are in 60 seconds.', G(52), INK, X1 - X0, 70)
+    bw = (X1 - X0 - 6 * 14) / 7
+    for i in range(7):  # seven boxes pop in, one per power
+        k = prog(t, 2.8 + i * 0.12, 0.3); x = X0 + i * (bw + 14); y = 1250 + (1 - k) * 30
+        if k > 0: d.rectangle((x, y, x + bw, y + bw), fill=C(YEL, k), outline=C(INK, k), width=4); T(d, (x + bw / 2, y + bw / 2), str(i + 1), G(60), INK, k, 'mm')
 
 def s_equation(d, t):
     tag(d, t, 0.0, X0, 480, 'THE ONE IDEA')
