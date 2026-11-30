@@ -14,7 +14,14 @@ META = {
     'output': 'seven-powers.mp4',
 }
 # hook, equation, 7 powers, twist, call to action = 60 s (refit to Dana's takes once recorded)
-DUR = [5.0, 7.0] + [36.0 / 7] * 7 + [7.0, 5.0]
+# Timed to Dana's voiceover (one continuous take, 2026-11-30). VO_STARTS = where each scene starts in that take (s);
+# the take plays from 0:00 under the whole video. Cues below are seconds into each scene, placed where the words are spoken.
+VO_STARTS = [0.0, 8.4, 20.3, 26.8, 33.0, 41.6, 49.7, 55.5, 61.3, 66.9, 79.5]; VO_END = 85.0
+DUR = [b - a for a, b in zip(VO_STARTS, VO_STARTS[1:] + [VO_END])]
+_P = VO_STARTS[2:9]
+POWER_CUES = [(b - st, r - st) for st, (b, r) in zip(_P, [(22.06, 24.40), (28.58, 30.92), (35.22, 37.40), (47.16, 43.46),
+                                                         (51.04, 53.00), (57.36, 59.42), (62.92, 65.10)])]   # (benefit, barrier)
+SWITCH_TAGS = [45.16 - 41.6, 45.98 - 41.6, 46.52 - 41.6]   # TIME, MONEY, DATA as spoken
 
 # ---------- look ----------
 INK = (17, 17, 17); YEL = (255, 210, 0); GREY = (112, 112, 110); PALE = (236, 236, 233); WH = (255, 255, 255)
@@ -164,7 +171,7 @@ def dg_switch(d, t):
         d.rounded_rectangle((cx - 140, cy - 60, cx + 140, cy + 130), 18, fill=C(YEL, a), outline=C(INK, a), width=6)
         d.ellipse((cx - 18, cy + 10, cx + 18, cy + 46), fill=C(INK, a)); d.rectangle((cx - 7, cy + 40, cx + 7, cy + 90), fill=C(INK, a))
     for i, (txt, x, y) in enumerate([('TIME', X0 + 40, DY0 + 60), ('MONEY', X1 - 200, DY0 + 140), ('DATA', X0 + 70, DY0 + 300)]):
-        tag(d, t, 1.6 + i * 0.3, x, y, txt, solid=False)
+        tag(d, t, SWITCH_TAGS[i], x, y, txt, solid=False)
 
 def dg_brand(d, t):
     a = prog(t, 0.2); mid = (X0 + X1) / 2
@@ -205,19 +212,20 @@ def dg_process(d, t):
 def s_hook(d, t):
     rise(d, t, 0.0, (X0, 482), 'THE 7 POWERS · HAMILTON HELMER', M(28, 800), INK, dist=12)
     sz = fit(G, 'ON TOP FOR DECADES?', X1 - X0 - 20, 112).size   # one size for all three lines
-    big(d, t, 0.25, 580, 'WHY DO SOME', sz)
-    big(d, t, 0.55, 685, 'COMPANIES STAY', sz)
-    big(d, t, 0.85, 790, 'ON TOP FOR DECADES?', sz, hl=True)
-    para(d, t, 1.9, X0, 960, 'One business book says there are only 7 ways. Here they are in 60 seconds.', G(52), INK, X1 - X0, 70)
+    big(d, t, 0.5, 580, 'WHY DO SOME', sz)
+    big(d, t, 1.1, 685, 'COMPANIES STAY', sz)
+    big(d, t, 1.8, 790, 'ON TOP FOR DECADES?', sz, hl=True)
+    para(d, t, 3.4, X0, 960, 'One business book says there are only 7 ways. Here they are in 60 seconds.', G(52), INK, X1 - X0, 70)
     bw = (X1 - X0 - 6 * 14) / 7
     for i in range(7):  # seven boxes pop in, one per power
-        k = prog(t, 2.8 + i * 0.12, 0.3); x = X0 + i * (bw + 14); y = 1250 + (1 - k) * 30
+        k = prog(t, 6.1 + i * 0.12, 0.3); x = X0 + i * (bw + 14); y = 1250 + (1 - k) * 30
         if k > 0: d.rectangle((x, y, x + bw, y + bw), fill=C(YEL, k), outline=C(INK, k), width=4); T(d, (x + bw / 2, y + bw / 2), str(i + 1), G(60), INK, k, 'mm')
 
 def s_equation(d, t):
     tag(d, t, 0.0, X0, 480, 'THE ONE IDEA')
-    y = 590; x = X0; f = G(40)
-    parts = [('POWER', INK, WH, 0.2), ('=', None, INK, 0.6), ('BENEFIT', YEL, INK, 0.9), ('+', None, INK, 1.3), ('BARRIER', WH, INK, 1.6)]
+    rise(d, t, 0.4, (X0, 548), 'HAMILTON HELMER\u2019S ANSWER:', G(40), INK, dist=12)
+    y = 618; x = X0; f = G(40)
+    parts = [('POWER', INK, WH, 2.3), ('=', None, INK, 2.8), ('BENEFIT', YEL, INK, 3.1), ('+', None, INK, 3.6), ('BARRIER', WH, INK, 3.9)]
     for txt, bg, fg, s in parts:
         a = prog(t, s, 0.3); w = tw(txt, f) + (44 if bg else 24); yy = y + (1 - a) * 18
         if bg is not None and a > 0:
@@ -225,21 +233,21 @@ def s_equation(d, t):
             if txt == 'BARRIER':
                 for by in (yy + 32, yy + 64): d.line((x, by, x + w, by), fill=C(INK, a * 0.25), width=2)
         T(d, (x + w / 2, yy + 48), txt, f, fg, a, 'mm'); x += w + 10
-    cards = [('BENEFIT', 'More money in: lower costs or higher prices.', YEL, 2.2), ('BARRIER', 'Something that stops rivals from copying it.', WH, 3.2)]
+    cards = [('BENEFIT', 'More money in: lower costs or higher prices.', YEL, 4.8), ('BARRIER', 'Something that stops rivals from copying it.', WH, 6.7)]
     for i, (k, v, col, s) in enumerate(cards):
-        a = prog(t, s); yy = 760 + i * 190 + (1 - a) * 20
+        a = prog(t, s); yy = 770 + i * 186 + (1 - a) * 20
         if a > 0: d.rectangle((X0, yy, X1, yy + 160), fill=C(WH, a), outline=C(INK, a), width=4); d.rectangle((X0, yy, X0 + 22, yy + 160), fill=C(col if col != WH else INK, a))
         T(d, (X0 + 50, yy + 26), k, M(24, 800), INK, a)
         for j, ln in enumerate(wrap(v, S(34, 800), X1 - X0 - 90)[:2]): T(d, (X0 + 50, yy + 66 + j * 42), ln, S(34, 800), INK, a)
-    big(d, t, 4.6, 1170, 'NO BARRIER?', 84)
-    big(d, t, 5.0, 1280, 'THE EDGE WON’T LAST.', 84, hl=True)
+    big(d, t, 9.4, 1170, 'NO BARRIER?', 84)
+    big(d, t, 10.1, 1280, 'THE EDGE WON’T LAST.', 84, hl=True)
 
 def power_scene(n, name, benefit, barrier, dg):
     def s(d, t):
         tag(d, t, 0.0, X0, 480, f'POWER {n} OF 7')
         big(d, t, 0.1, 548, name, 80)
         dg(d, t)
-        for i, (k, v, st) in enumerate([('BENEFIT', benefit, 1.0), ('BARRIER', barrier, 1.8)]):
+        for i, (k, v, st) in enumerate([('BENEFIT', benefit, POWER_CUES[n - 1][0] - 0.1), ('BARRIER', barrier, POWER_CUES[n - 1][1] - 0.1)]):
             a = prog(t, st, 0.35); y = 1095 + i * 160
             if a > 0:
                 d.rectangle((X0, y + 4, X0 + 160, y + 44), fill=C(YEL if k == 'BENEFIT' else INK, a))
@@ -265,9 +273,9 @@ def s_twist(d, t):
     big(d, t, 0.1, 548, 'EACH POWER HAS ITS MOMENT', 66)
     lx = X0 + 22; a = prog(t, 0.4)
     if a > 0: d.line((lx, 690, lx, 1210), fill=C(INK, a), width=6)
-    k = ease((t - 0.6) / 5.0); d.ellipse((lx - 16, 690 + 520 * k - 16, lx + 16, 690 + 520 * k + 16), fill=C(YEL, a), outline=C(INK, a), width=4) if a > 0 else None
+    k = ease((t - 0.6) / 11.0); d.ellipse((lx - 16, 690 + 520 * k - 16, lx + 16, 690 + 520 * k + 16), fill=C(YEL, a), outline=C(INK, a), width=4) if a > 0 else None
     for i, (st, sub, chips) in enumerate(STAGES):
-        s = 0.8 + i * 1.6; a = prog(t, s); y = 680 + i * 190
+        s = [3.1, 6.1, 9.8][i]; a = prog(t, s); y = 680 + i * 190
         if a > 0: d.ellipse((lx - 12, y + 20, lx + 12, y + 44), fill=C(INK, a))
         T(d, (X0 + 70, y + (1 - a) * 14), st, G(44), INK, a)
         T(d, (X0 + 70, y + 64 + (1 - a) * 14), sub, S(28, 700), GREY, a)
@@ -276,7 +284,7 @@ def s_twist(d, t):
             w = tw(c, M(22, 800)) + 28
             if x + w > X1: x, yy = X0 + 370, yy + 56
             x = tag(d, t, s + 0.2 + j * 0.15, x, yy, c, solid=(i == 1), size=22) + 12
-    para(d, t, 5.4, X0, 1270, 'Each one is easiest to build at a certain stage of a company’s life.', S(36, 800), INK, X1 - X0, 46)
+    para(d, t, 11.2, X0, 1270, 'Each one is easiest to build at a certain stage of a company’s life.', S(36, 800), INK, X1 - X0, 46)
 
 def s_cta(d, t):
     big(d, t, 0.0, 490, 'WHICH POWER', 96)
@@ -288,12 +296,12 @@ def s_cta(d, t):
         txt = f'{i + 1} {nm}'; w = tw(txt, M(22, 800)) + 28
         if x + w > X1: x, y = X0, y + 58
         x = tag(d, t, 1.0 + i * 0.1, x, y, txt, solid=False, size=22) + 12
-    a = prog(t, 2.0); y = 1200 + (1 - a) * 16
+    a = prog(t, 2.9); y = 1200 + (1 - a) * 16
     if a > 0:
         d.rectangle((X0, y, X1, y + 120), fill=C(INK, a))
         T(d, (X0 + 34, y + 60), 'COMMENT BELOW', G(60), YEL, a, 'lm')
         ax = X1 - 70; dy = 8 * math.sin(t * 6)
         d.polygon([(ax - 30, y + 46 + dy), (ax + 30, y + 46 + dy), (ax, y + 92 + dy)], fill=C(YEL, a)); d.rectangle((ax - 10, y + 22 + dy, ax + 10, y + 50 + dy), fill=C(YEL, a))
-    rise(d, t, 2.4, (X0, 1395), 'Source: 7 Powers by Hamilton Helmer (2016)', S(24, 600), GREY, dist=8)
+    rise(d, t, 3.3, (X0, 1395), 'Source: 7 Powers by Hamilton Helmer (2016)', S(24, 600), GREY, dist=8)
 
 SCENES = [s_hook, s_equation] + [power_scene(i + 1, *p) for i, p in enumerate(POWERS)] + [s_twist, s_cta]

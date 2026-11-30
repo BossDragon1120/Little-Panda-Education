@@ -1,25 +1,25 @@
 # 7 Powers (Hamilton Helmer): script and caption
 
-Video: `seven-powers-silent.mp4` (silent, 1080x1920, 60 s, 11 scenes). Scene file: `skills/course-explainer-video/examples/seven-powers-helmer.py`.
-Ideas only: no company examples. Background: Dana's mushroom photo (`bg-mushrooms.jpg`), rendered with `BG=bg-mushrooms.jpg`. Record one take per scene, in this order. Once your takes are in, the scenes get re-timed to fit your voice.
+**Video with your voiceover:** `seven-powers-voiced.mp4` (1:25, 1080x1920, mushroom photo background). Silent version: `seven-powers-silent.mp4`. Your take: `voiceover-take-2026-11-30.mp3` (one continuous recording, leveled to -14 LUFS).
+Scene file: `skills/course-explainer-video/examples/seven-powers-helmer.py`. Ideas only, no company examples. Render: `BG=bg-mushrooms.jpg python3 course_explainer.py examples/seven-powers-helmer.py render`, then mux the take from 0:00.
 
-## Voiceover by scene
-| Start | Scene | Suggested line |
+## Voiceover as recorded
+| Start | Scene | Your take |
 |---|---|---|
-| 0:00 | Hook | Why do some companies stay on top for decades? One business book says there are only 7 ways. Here they are in 60 seconds. |
-| 0:05 | The one idea | Hamilton Helmer's answer: power equals benefit plus barrier. A benefit brings in more money. A barrier stops rivals copying it. No barrier? The edge won't last. |
-| 0:12 | 1 Scale economies | Scale economies. The more you sell, the less each one costs, so a small rival can't keep up. |
-| 0:17 | 2 Network economies | Network economies. Every new member makes it more useful, and a rival can't copy the crowd. |
-| 0:22 | 3 Counter-positioning | Counter-positioning. A newcomer finds a better model, and the leader won't copy it, because copying would hurt its own profits. |
-| 0:27 | 4 Switching costs | Switching costs. Leaving costs customers time, money or data, so they stay even when prices go up. |
-| 0:33 | 5 Branding | Branding. People pay more for the same kind of product, because trust takes years to build. |
-| 0:38 | 6 Cornered resource | Cornered resource. Own or control something everyone wants, and rivals can't have it. |
-| 0:43 | 7 Process power | Process power. Your way of working makes things cheaper or better, and it takes years to copy. |
-| 0:48 | The twist | Here's the twist: each power has its moment. Counter-positioning and cornered resources come early. Scale, network and switching costs come at takeoff. Branding and process power come later. |
-| 0:55 | Call to action | Which power does your favorite company have? Tell me in the comments. |
+| 0:00 | Hook | Why do some companies stay on top for decades? One business book says there are only seven ways. Here they are in 60 seconds. |
+| 0:08 | The one idea | Hamilton Helmer's answer: power equals benefit plus barrier. A benefit brings in more money. A barrier stops rivals from copying it. No barrier? The edge won't last. |
+| 0:20 | 1 Scale economies | Scale economies. The more you sell, the less each one costs, so a small rival can't keep up. |
+| 0:27 | 2 Network economies | Network economies. Every new member makes it more useful, and a rival can't copy the crowd. |
+| 0:33 | 3 Counter-positioning | Counter-positioning. A newcomer finds a better model, and the leader won't copy it, because copying would hurt its own profits. |
+| 0:42 | 4 Switching costs | Switching costs. Leaving costs customers time, money or data, so they stay even when the prices go up. |
+| 0:50 | 5 Branding | Branding. People pay more for the same kind of product, because trust takes years to build. |
+| 0:56 | 6 Cornered resource | Cornered resource. Own or control something everyone wants, and rivals can't have it. |
+| 1:01 | 7 Process power | Process power. Your way of working makes things cheaper or better, and it takes years to copy. |
+| 1:07 | The twist | Here's the twist: each power has its moment. Counter-positioning and cornered resources come early. Scale, network and switching costs come at takeoff. Branding and process power come later. |
+| 1:20 | Call to action | Which power does your favorite company have? Tell me in the comments. |
 
 ## Caption (paste into TikTok)
-Why do some companies stay on top for decades? 🧱 Hamilton Helmer's book 7 Powers says there are only 7 ways, and every one is a benefit plus a barrier. All 7 in 60 seconds. Which one does your favorite company have? 👇
+Why do some companies stay on top for decades? 🧱 Hamilton Helmer's book 7 Powers says there are only 7 ways, and every one is a benefit plus a barrier. Which one does your favorite company have? 👇
 
 #7Powers #BusinessStrategy #HamiltonHelmer #Moats #Investing #BusinessTok #LearnOnTikTok #LittlePandaEducation
 
