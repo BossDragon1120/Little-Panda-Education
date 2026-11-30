@@ -1,4 +1,4 @@
-# 7 Powers (Hamilton Helmer): script and caption
+# 7 Powers (Hamilton Helmer): script and caption (FINAL, 2026-11-30)
 
 **Video with your voiceover:** `seven-powers-voiced.mp4` (1:25, 1080x1920, mushroom photo background). Silent version: `seven-powers-silent.mp4`. Your take: `voiceover-take-2026-11-30.mp3` (one continuous recording, leveled to -14 LUFS).
 Scene file: `skills/course-explainer-video/examples/seven-powers-helmer.py`. Ideas only, no company examples. Render: `BG=bg-mushrooms.jpg python3 course_explainer.py examples/seven-powers-helmer.py render`, then mux the take from 0:00.
