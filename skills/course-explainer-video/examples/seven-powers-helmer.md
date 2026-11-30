@@ -1,7 +1,7 @@
 # 7 Powers (Hamilton Helmer): script and caption
 
 Video: `seven-powers-silent.mp4` (silent, 1080x1920, 60 s, 11 scenes). Scene file: `skills/course-explainer-video/examples/seven-powers-helmer.py`.
-Ideas only: no company examples. Record one take per scene, in this order. Once your takes are in, the scenes get re-timed to fit your voice.
+Ideas only: no company examples. Background: Dana's mushroom photo (`bg-mushrooms.jpg`), rendered with `BG=bg-mushrooms.jpg`. Record one take per scene, in this order. Once your takes are in, the scenes get re-timed to fit your voice.
 
 ## Voiceover by scene
 | Start | Scene | Suggested line |
@@ -34,4 +34,3 @@ Why do some companies stay on top for decades? 🧱 Hamilton Helmer's book 7 Pow
 ## Choices to confirm
 - Top-left label reads **BOOK EXPLAINER** (new series name); top-right **7 POWERS · HELMER**.
 - "Favorite" uses US spelling.
-- Concrete-grey background per the brief; send a photo if you want one behind the panel.

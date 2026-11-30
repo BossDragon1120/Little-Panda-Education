@@ -1,7 +1,7 @@
 """7 Powers (Hamilton Helmer, 2016): Power = Benefit + Barrier, the seven powers, and when each one opens.
 Book explainer in the brief's look: concrete grey, black ink, safety yellow, bold grotesque type (Archivo Black).
 This file swaps the engine's background, panel and chrome for that look; the render loop is unchanged.
-Render: python3 ../course_explainer.py seven-powers-helmer.py render
+Render: BG=/path/bg-mushrooms.jpg python3 ../course_explainer.py seven-powers-helmer.py render   (no BG = concrete texture)
 """
 import math, random
 from PIL import Image, ImageDraw, ImageFilter
@@ -44,8 +44,18 @@ def concrete():
         d.line((0, y, W, y), fill=(170, 170, 166), width=3)
     return out
 
+def photo(path):
+    # BG=/path/photo.jpg: honour EXIF rotation (phone photos), scale to cover, centre-crop to 9:16
+    from PIL import ImageOps
+    im = ImageOps.exif_transpose(Image.open(path)).convert('RGB'); k = max(W / im.width, H / im.height)
+    im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS); l = (im.width - W) // 2; tp = (im.height - H) // 2
+    return im.crop((l, tp, l + W, tp + H))
+
 def build_static():
-    base = concrete().convert('RGBA'); d = ImageDraw.Draw(base)
+    import os
+    p = os.environ.get('BG')
+    base = (photo(p) if p and os.path.exists(p) else concrete()).convert('RGBA'); d = ImageDraw.Draw(base)
+    d.rounded_rectangle((ce.PX0, 318, ce.PX1, 414), 18, fill=(250, 250, 248, 245), outline=INK + (255,), width=4)   # chrome strip, readable on any photo
     d.rounded_rectangle((ce.PX0 + 14, PY0 + 14, ce.PX1 + 14, PY1 + 14), 30, fill=YEL + (255,))   # hard yellow offset shadow
     d.rounded_rectangle((ce.PX0, PY0, ce.PX1, PY1), 30, fill=(250, 250, 248, 255), outline=INK + (255,), width=5)
     ce.BASE = base
