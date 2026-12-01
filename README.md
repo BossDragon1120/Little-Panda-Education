@@ -86,10 +86,10 @@ agents/            stages that run on their own (scouts, notes intake, assembler
 skills/            house formats (scripts and slides for each series)
 series/            premise, look and status for each series
 episodes/          finished scripts, one per episode: episodes/<series>/YYYY-MM-DD-NNN-<slug>.md
-templates/         starting points for new skills and agents
 .claude-plugin/    plugin and marketplace manifests
-scripts/validate.py   checks every skill and agent's frontmatter (runs in CI)
 ```
+
+**Templates and checks** live in [Dana-OS](https://github.com/BossDragon1120/Dana-OS): start new skills and agents from its [`templates/`](https://github.com/BossDragon1120/Dana-OS/tree/main/templates), and check them with its [`scripts/validate.py`](https://github.com/BossDragon1120/Dana-OS/blob/main/scripts/validate.py) (`python ../Dana-OS/scripts/validate.py .`). The GitHub check here downloads the same checker on every push.
 
 ## Principles
 - **A human is in the loop on purpose.** Agents draft; I review and record every voiceover. Nothing posts without me.
