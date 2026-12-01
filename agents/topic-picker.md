@@ -47,12 +47,15 @@ Pick the **3–5 strongest** in a sweep, or the **1–3 strongest** for one note
 For each pick, load the `tiktok-hook` skill and write its options from the note and its sources. Keep the recommended hook first.
 
 ## 4. Pitch the shortlist
+Suggest a format for each idea. **Carousel** (`explainer-carousel`) suits ideas that break into clear beats or a list, myth-vs-fact, definitions and quick stories, and needs no voiceover. **Video** (`course-explainer-video`) suits ideas that need a process shown moving, or Dana's voice to land. Dana makes the final call.
+
 Save it to `ideas/YYYY-MM-DD-picks.md` in this repo and send Dana one message in this shape:
 
 ```
 Video ideas from your notes (<date>)
 
 1. <Working title>  ·  <theme>  ·  from <note title>
+   Format: <video or carousel, and why in a few words>
    Why: <one line on why it would land>
    Hook: "<recommended Say line>"  [on screen: <Show text>]
    Other hooks: "<option 2>" / "<option 3>"

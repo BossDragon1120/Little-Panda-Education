@@ -5,6 +5,8 @@ description: Use when turning course or learning notes into a Course Explainer (
 
 # Course Explainer: video renderer
 
+> For a swipe version of the same idea (still slides, no voiceover), use [`explainer-carousel`](../explainer-carousel/SKILL.md). Both share this look and these drawing helpers.
+
 The go-forward standard for Little Panda Studio explainers made from notes (Course Explainers, and AI Vocab until it has its own skill). It turns one module's notes into a vertical video with no audio: the creator records the voiceover to the scene start times.
 
 - [`course_explainer.py`](course_explainer.py) holds the look, the drawing helpers and the render loop. Change it only to change the look for every video.
