@@ -1,6 +1,6 @@
 # 🐼 Little Panda Studio
 
-**Little Panda Studio** makes the Little Panda TikTok, which teaches **Business, Tech, AI and M&A** in short videos. This repo holds the Claude agents and skills that produce it, and every finished episode: finding the story, writing the script, building vertical slides, assembling video with my own voiceover, and (later) posting and learning from engagement.
+**Little Panda Studio** makes the Little Panda TikTok ([@littlepanda1321](https://www.tiktok.com/@littlepanda1321)), which teaches **Business, Tech, AI and M&A** in short videos. This repo holds the Claude agents and skills that produce it, and every finished episode: finding the story, writing the script, building vertical slides, assembling video with my own voiceover, and (later) posting and learning from engagement.
 
 ## Inputs
 
