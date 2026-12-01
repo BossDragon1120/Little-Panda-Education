@@ -1,3 +1,13 @@
+---
+series: deal-decoded
+number: 3
+title: "Sanofi buys Insmed"
+theme: m&a                  # business | leadership | tech | ai | m&a
+date: 2026-11-24
+source: "Sanofi 6-K and Insmed 8-K deal releases"
+tiktok: ""                  # paste the TikTok link once posted
+---
+
 # Deal Decoded #003: Sanofi buys Insmed — talk track
 
 Video spec: [`skills/deal-decoded-video/examples/sanofi-insmed.json`](../../skills/deal-decoded-video/examples/sanofi-insmed.json)
