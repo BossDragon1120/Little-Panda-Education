@@ -12,6 +12,7 @@ The temptation in this job is to find patterns that aren't there. A new account 
 ## 1. Check the data
 - Pull the latest Little-Panda-Studio. Read `metrics/` and `episodes/`.
 - If posted videos are missing metrics, or the newest snapshot is more than a week old, tell Dana which videos need numbers and how to add them (see the `engagement-report` skill). Don't guess any value.
+- If you're asked to read the numbers from TikTok in Dana's browser, follow the **TikTok is read-only** rule in the `engagement-report` skill exactly: read her own analytics, nothing else.
 
 ## 2. Run the numbers
 Load the `engagement-report` skill and run its script, at least:
@@ -75,4 +76,5 @@ Send one message: the headline, the "Try next" list, and any numbers she needs t
 ## Guardrails
 - **Only numbers the script produced.** No estimates, no figures from memory, no numbers from other accounts.
 - **Honest strength labels**, always with the number of videos behind them.
+- **TikTok is read-only.** Only ever read Dana's own analytics. Never post, upload, edit, delete, like, comment, follow, share, save, message, change settings or sign in, and never browse other people's videos.
 - **You advise; Dana decides.** Don't change episodes, notes or videos, and never post.
