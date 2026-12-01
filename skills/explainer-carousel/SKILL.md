@@ -34,6 +34,17 @@ One idea per slide, at most about 30 words of body text. If a slide needs more, 
 6. **Check every word against the source note.** Each fact must be in the note or its listed sources. Dana's angle must come from her take; never write something she didn't say. If a slide needs a fact the note doesn't have, add the fact and its source to the note's research section first, and say so.
 7. **Hand off** the slides, the caption and 4–6 hashtags to Dana. Rendered slides stay out of GitHub (`examples/out/` is ignored).
 
+## Photo backgrounds
+Any slide set can sit on one of Dana's own photos (a San Francisco scene, a bar, a street) instead of the default gradient:
+
+```bash
+python3 explainer_carousel.py examples/<slug>.py --photo /path/photo.jpg --scale 0.86 --alpha 150 --out out/<slug>-sf
+```
+- `--scale` shrinks the text card (0.6–1.0) so more of the photo shows; `--alpha` sets how see-through it is (0–255, lower is clearer; default 214). Around 0.86 and 150 keeps text readable on a busy, dark photo.
+- The photo is cropped to 9:16 from the center, and the card stays clear of TikTok's caption area.
+- Use only photos Dana took or has the rights to. Check the card text is readable on every slide; on a bright or busy photo, raise `--alpha`.
+- Record `background: photo` in the episode header (or `gradient`), so the analyst can show whether photos help.
+
 ## Examples
 - [`examples/daemon.py`](examples/daemon.py): why your computer is full of daemons (myth-to-bust hook, physics diagram, myth vs fact).
 - [`examples/git.py`](examples/git.py): the tool behind GitHub is named after a British insult (surprising-fact hook, timeline, dictionary card).

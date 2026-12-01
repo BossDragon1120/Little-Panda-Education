@@ -182,13 +182,13 @@ def main():
         else:
             latest = max(snaps[ep], key=lambda s: s["captured"] or dt.date.min)
         d = derive(h, latest)
-        group = {"format": h.get("format") or "video", "theme": h.get("theme"), "series": h.get("series"), "hook_pattern": h.get("hook_pattern"),
+        group = {"format": h.get("format") or "video", "background": h.get("background") or "gradient", "theme": h.get("theme"), "series": h.get("series"), "hook_pattern": h.get("hook_pattern"),
                  "length": bucket_length(h), "weekday": weekday(h), "month": month(h)}
         for f in a.by:
             group[f] = h.get(f)
         rows.append({"episode": ep, "title": h.get("title", ep), "captured": str(latest["captured"]), "d": d, "group": group})
 
-    cuts = {k: cut(rows, k, a.min_n) for k in ["format", "theme", "series", "hook_pattern", "length", "weekday", "month", *a.by]}
+    cuts = {k: cut(rows, k, a.min_n) for k in ["format", "background", "theme", "series", "hook_pattern", "length", "weekday", "month", *a.by]}
 
     out = [f"# Engagement report ({dt.date.today()})", ""]
     out.append(f"{len(rows)} of {len(eps)} episodes have metrics. Figures are medians of each video's "

@@ -13,6 +13,7 @@ Every episode starts with this header:
 ```yaml
 series: deal-decoded | course-explainers | books | podcasts
 format: video     # video | carousel
+background: gradient   # gradient | photo (carousels can sit on one of my photos)
 number: 3
 title: "Sanofi buys Insmed"
 theme: business | leadership | tech | ai | m&a
