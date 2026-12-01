@@ -14,4 +14,4 @@
 
 **Example:** [`agentic-ai-m5-autonomous-agents.py`](examples/agentic-ai-m5-autonomous-agents.py) (Andrew Ng's Agentic AI, Module 5: planning and multi-agent patterns).
 
-**Used by:** [`learning-notes-intake`](../../agents/learning-notes-intake.md), after a note is picked for Course Explainers.
+**Used by:** [`topic-picker`](../../agents/topic-picker.md), after I pick an idea from its shortlist.

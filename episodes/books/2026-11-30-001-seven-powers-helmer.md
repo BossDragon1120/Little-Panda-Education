@@ -5,6 +5,7 @@ title: "7 Powers: why some companies stay on top"
 theme: business             # business | leadership | tech | ai | m&a
 date: 2026-11-30
 source: "Hamilton Helmer, 7 Powers"
+hook_pattern: question
 tiktok: ""                  # paste the TikTok link once posted
 ---
 

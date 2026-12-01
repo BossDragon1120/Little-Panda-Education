@@ -11,15 +11,16 @@ episodes/<series>/YYYY-MM-DD-NNN-<slug>.md
 Every episode starts with this header:
 
 ```yaml
-series: deal-decoded | course-explainers | books
+series: deal-decoded | course-explainers | books | podcasts
 number: 3
 title: "Sanofi buys Insmed"
 theme: business | leadership | tech | ai | m&a
 date: 2026-11-24
 source: "the filing, course, book or note it came from"
+hook_pattern: surprising-fact   # from the tiktok-hook skill
 tiktok: ""        # paste the link once it's posted
 ```
 
-`theme` and `tiktok` are what the Dana-OS system map uses to show the video library by theme, so a TikTok link only needs adding here.
+`hook_pattern` lets engagement be compared by the kind of hook used. `theme` and `tiktok` are what the Dana-OS system map uses to show the video library by theme, so a TikTok link only needs adding here.
 
-Drafts from agents (the scout's scripts, intake briefs) aren't episodes yet. A draft becomes an episode once I pick it, record it and file it here.
+Drafts from agents (the scout's scripts, topic-picker shortlists in `ideas/`) aren't episodes yet. A draft becomes an episode once I pick it, record it and file it here.

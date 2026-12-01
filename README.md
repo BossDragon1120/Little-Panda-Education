@@ -20,14 +20,14 @@ The learning inputs are the flywheel: every course I take and every book I read 
  │   (agents)           │  │   ┌──────────┐   ┌────────────┐   ┌──────────────┐   ┌────────────────┐
  └──────────────────────┘  ├─▶ │ talk     │ ▶ │ 9:16 TikTok│ ▶ │ slides + my  │ ▶ │ post, then     │
  ┌──────────────────────┐  │   │ track    │   │ slides     │   │ audio → MP4  │   │ track what     │
- │ 📚📖 learning-notes  │──┘   │ (skills) │   │ (skills)   │   │ (agent)      │   │ works (agents) │
- │   intake (agent)     │      └────┬─────┘   └────────────┘   └──────▲───────┘   └───────┬────────┘
+ │ 📚📖 topic-picker    │──┘   │ (skills) │   │ (skills)   │   │ (agent)      │   │ works (agents) │
+ │ (agent) + hooks      │      └────┬─────┘   └────────────┘   └──────▲───────┘   └───────┬────────┘
  └──────────────────────┘           └──── 🎙️ I review & record ───────┘                   │
             ▲                                                                              │
             └────────────────── engagement data shapes what gets made next ◀──────────────┘
 ```
 
-**Why split it up this way:** **agents** handle stages that run on their own, make decisions or call other pieces (scouting, intake, assembling, posting). **Skills** hold the house formats: how a Deal Decoded script is shaped, how an AI Vocab slide looks. Formats change often and agents change rarely, so keeping them apart means a format change never touches an agent.
+**Why split it up this way:** **agents** handle stages that run on their own, make decisions or call other pieces (scouting, picking topics, assembling, posting). **Skills** hold the house formats: how a Deal Decoded script is shaped, how an AI Vocab slide looks. Formats change often and agents change rarely, so keeping them apart means a format change never touches an agent.
 
 ## Built for TikTok first
 Every format is designed for TikTok before any other platform:
@@ -52,7 +52,8 @@ Every format is designed for TikTok before any other platform:
 | Stage | Component | Type | Feeds | Status |
 |---|---|---|---|---|
 | ① Input | [`deal-decoded-scout`](agents/deal-decoded-scout.md) | Agent | Deal Decoded | ✅ Running daily |
-| ① Input | [`learning-notes-intake`](agents/learning-notes-intake.md) | Agent | AI Vocab, Course Explainers, Books | ✅ Built (waiting on notes) |
+| ① Input | [`topic-picker`](agents/topic-picker.md) | Agent | Course Explainers, Books, Podcasts | ✅ Built (suggests; I pick) |
+| ② Script | [`tiktok-hook`](skills/tiktok-hook) | Skill (shared) | Every series | ✅ Built |
 | ② Script | [`deal-decoded-script`](skills/deal-decoded-script) | Skill | Deal Decoded | ✅ Built |
 | ② Script | `ai-vocab-script` | Skill | AI Vocab | 🛠️ Planned |
 | ② Script | `course-explainer-script` | Skill | Course Explainers | 🛠️ Planned |
@@ -64,7 +65,7 @@ Every format is designed for TikTok before any other platform:
 | ⑤ Publish | `tiktok-poster` | Agent | All | 💡 Idea |
 | ⑤ Learn | `engagement-tracker` | Agent | All, plus inputs | 💡 Idea |
 
-**How the notes become videos:** in the notes repo, each `## Teachable moments` bullet and each glossary term in a note marked `status: done` is a candidate video. `learning-notes-intake` picks the best ones, sends each to the matching script skill, and sets the note's `video` field so nothing gets made twice. See the [notes repo README](https://github.com/BossDragon1120/Learn-and-Reflect#from-notes-to-videos) for the full set of rules.
+**How the notes become videos:** in [Learn and Reflect](https://github.com/BossDragon1120/Learn-and-Reflect), each polish skill ends a note with `## Teachable moments`. For notes marked `status: done`, `topic-picker` shortlists the 3–5 best ideas, writes hook options with `tiktok-hook`, and sends them to me. Only the ones I pick get made, with `course-explainer-video`, and each note's `video` field is updated so nothing gets made twice.
 
 ## Install
 
@@ -81,7 +82,8 @@ Every format is designed for TikTok before any other platform:
 ## Repo layout
 
 ```
-agents/            stages that run on their own (scouts, notes intake, assembler, poster, tracker)
+agents/            stages that run on their own (scout, topic picker, assembler, poster, tracker)
+ideas/             topic-picker shortlists, one file per run
 skills/            house formats (scripts and slides for each series)
 series/            premise, look and status for each series
 episodes/          the finished work, one file per video with its theme and TikTok link (see episodes/README.md)
