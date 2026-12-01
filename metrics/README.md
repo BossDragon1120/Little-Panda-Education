@@ -14,6 +14,6 @@ Start from [`template.csv`](template.csv). One row per video:
 | `full_watch_pct` | Percentage who watched the full video, e.g. `18` |
 | `new_followers` | New followers from this video |
 
-Leave a cell empty if TikTok doesn't show that number. Type numbers without thousands separators (`1234`, not `1,234`); `1.2K` style is fine.
+Leave a cell empty if TikTok doesn't show that number (watch-time numbers may not exist for photo carousels). Type numbers without thousands separators (`1234`, not `1,234`); `1.2K` style is fine.
 
 The [`engagement-report`](../skills/engagement-report/SKILL.md) skill and the [`engagement-analyst`](../agents/engagement-analyst.md) agent read these files.

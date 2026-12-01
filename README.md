@@ -54,6 +54,7 @@ Every format is designed for TikTok before any other platform:
 | ① Input | [`deal-decoded-scout`](agents/deal-decoded-scout.md) | Agent | Deal Decoded | ✅ Running daily |
 | ① Input | [`topic-picker`](agents/topic-picker.md) | Agent | Course Explainers, Books, Podcasts | ✅ Built (suggests; I pick) |
 | ② Script | [`tiktok-hook`](skills/tiktok-hook) | Skill (shared) | Every series | ✅ Built |
+| ③ Slides | [`explainer-carousel`](skills/explainer-carousel) | Skill | Course Explainers, Books, Podcasts (swipe format) | ✅ Built |
 | ② Script | [`deal-decoded-script`](skills/deal-decoded-script) | Skill | Deal Decoded | ✅ Built |
 | ② Script | `ai-vocab-script` | Skill | AI Vocab | 🛠️ Planned |
 | ② Script | `course-explainer-script` | Skill | Course Explainers | 🛠️ Planned |

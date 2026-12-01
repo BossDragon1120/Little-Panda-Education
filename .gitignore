@@ -1,3 +1,6 @@
 .DS_Store
 *.zip
 __pycache__/
+
+# rendered carousel slides (delivered to Dana, not stored)
+skills/explainer-carousel/examples/out/

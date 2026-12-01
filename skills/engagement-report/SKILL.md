@@ -1,6 +1,6 @@
 ---
 name: engagement-report
-description: Use whenever Little Panda TikTok performance needs to be measured or compared - "how are my videos doing", "which hooks work", "is AI or M&A landing better", a weekly review, or before deciding what to make next. Joins TikTok metrics snapshots with episode headers and cuts engagement by theme, series, hook pattern, length, weekday and month (or any header field), using a tested script so the numbers come out the same every time.
+description: Use whenever Little Panda TikTok performance needs to be measured or compared - "how are my videos doing", "which hooks work", "is AI or M&A landing better", a weekly review, or before deciding what to make next. Joins TikTok metrics snapshots with episode headers and cuts engagement by format (video or carousel), theme, series, hook pattern, length, weekday and month (or any header field), using a tested script so the numbers come out the same every time.
 ---
 
 # Engagement Report
@@ -9,7 +9,7 @@ Turn raw TikTok numbers into comparable figures for every Little Panda video, cu
 
 ## Inputs
 - **Metrics snapshots** in `metrics/YYYY-MM-DD.csv`, one row per video per snapshot (format in `metrics/README.md`).
-- **Episode headers** in `episodes/<series>/*.md`: `theme`, `series`, `hook_pattern`, `length_s`, `posted`, `tiktok`.
+- **Episode headers** in `episodes/<series>/*.md`: `format`, `theme`, `series`, `hook_pattern`, `length_s`, `slides`, `posted`, `tiktok`. Episodes without `format` count as videos.
 
 If a posted video has no metrics row, the report lists it under "Data checks". Getting those numbers in is Dana's call (see "Getting the numbers" below).
 

@@ -1,6 +1,6 @@
 ---
 name: video-producer
-description: Takes a video idea Dana has picked (from a topic-picker shortlist, a Deal Decoded script, or her own request) through to a finished episode - hook, script, silent render, her voiceover, final MP4, caption and the episode file. Use when Dana says "make number 2", "let's do the Insmed one", "here's my voiceover", or "file this episode". Makes only what Dana picked; never posts.
+description: Takes an idea Dana has picked (from a topic-picker shortlist, a Deal Decoded script, or her own request) through to a finished episode, as a video (hook, script, silent render, her voiceover, final MP4) or a swipe carousel (hook, 5–8 slides), plus caption and the episode file. Use when Dana says "make number 2", "let's do the Insmed one", "here's my voiceover", or "file this episode". Makes only what Dana picked; never posts.
 tools: Read, Write, Edit, Glob, Grep, Bash, Skill
 model: opus
 ---
@@ -19,8 +19,10 @@ One of:
 - Use the hook Dana chose. If there isn't one, load `tiktok-hook`, give her 2–3 options, and wait for her choice.
 - Reread the source note or filing. Everything on screen must come from it. List anything illustrative (sample code, example roles) so it can be flagged at hand-off.
 
-## 2. Render the silent video
-Pick the skill by series:
+## 2. Render it
+**Carousel?** If Dana chose the carousel format, load `explainer-carousel` and follow it: write the slides, render, look at every slide, check every word against the source. There's no voiceover, so skip steps 3–4: send Dana the slides, caption and hashtags for approval, then go to step 5 with `format: carousel` and `slides:` in the header instead of `length_s`.
+
+**Video?** Pick the skill by series:
 
 | Series | Skill | Notes |
 |---|---|---|
@@ -44,7 +46,7 @@ Send Dana: the silent MP4, scene start times, a suggested line per scene (the ho
 
 ## 5. Get the final approval, then file the episode
 Send Dana the voiced MP4. Once she approves it, file the episode at `episodes/<series>/YYYY-MM-DD-NNN-<slug>.md` with the full header from `episodes/README.md`:
-- `series`, `number` (one more than the series' highest), `title`, `theme`, `date`, `source`, `hook_pattern` (from `tiktok-hook`), `length_s` (from the final MP4), and `tiktok: ""`.
+- `series`, `format` (`video` or `carousel`), `number` (one more than the series' highest), `title`, `theme`, `date`, `source`, `hook_pattern` (from `tiktok-hook`), `length_s` (videos, from the final MP4) or `slides` (carousels), and `tiktok: ""`.
 - Body: the voiceover as recorded (with scene times), the caption and hashtags, the sources, and anything illustrative.
 
 Then:
