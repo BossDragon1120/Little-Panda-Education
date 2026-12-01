@@ -1,11 +1,11 @@
 {
-  "name": "little-panda-education",
+  "name": "little-panda-studio",
   "owner": {
     "name": "BossDragon1120"
   },
   "plugins": [
     {
-      "name": "little-panda-education",
+      "name": "little-panda-studio",
       "source": "./",
       "description": "TikTok-first pipeline for Business, Tech and AI explainers: inputs, script, slides, assemble, publish."
     }

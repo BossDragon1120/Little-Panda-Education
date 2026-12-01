@@ -1,0 +1,25 @@
+# Episodes
+
+The finished work: one file per video I've approved and recorded, filed by series.
+
+```
+episodes/<series>/YYYY-MM-DD-NNN-<slug>.md
+```
+
+`NNN` counts episodes within a series. The file holds the final script or voiceover as recorded, the caption, and the sources. Video files stay out of GitHub; TikTok hosts them.
+
+Every episode starts with this header:
+
+```yaml
+series: deal-decoded | course-explainers | books
+number: 3
+title: "Sanofi buys Insmed"
+theme: business | leadership | tech | ai | m&a
+date: 2026-11-24
+source: "the filing, course, book or note it came from"
+tiktok: ""        # paste the link once it's posted
+```
+
+`theme` and `tiktok` are what the Dana-OS system map uses to show the video library by theme, so a TikTok link only needs adding here.
+
+Drafts from agents (the scout's scripts, intake briefs) aren't episodes yet. A draft becomes an episode once I pick it, record it and file it here.

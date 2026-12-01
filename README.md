@@ -1,14 +1,13 @@
-# 🐼 Little Panda Education
+# 🐼 Little Panda Studio
 
-**Little Panda Education** is a TikTok account that teaches **Business, Tech and AI** in short videos. This repo holds the Claude agents and skills that produce it: finding the story, writing the script, building vertical slides, assembling video with my own voiceover, and (later) posting and learning from engagement.
+**Little Panda Studio** makes the Little Panda TikTok, which teaches **Business, Tech, AI and M&A** in short videos. This repo holds the Claude agents and skills that produce it, and every finished episode: finding the story, writing the script, building vertical slides, assembling video with my own voiceover, and (later) posting and learning from engagement.
 
 ## Inputs
 
 | Input | Where it comes from | What it becomes |
 |---|---|---|
 | 📰 **What's happening** | News and filings, watched by scout agents (e.g. new $1B+ M&A deals) | Timely explainers such as Deal Decoded |
-| 📚 **What I'm learning** | My notes repo, [Upskilling & Subject Matter Expertise](https://github.com/BossDragon1120/Upskilling-and-Subject-Matter-Expertise), with notes from courses and deep dives | Evergreen explainers: if I learned it, I teach it |
-| 📖🎧 **What I'm reading & hearing** | [Book & Podcast Whispers](https://github.com/BossDragon1120/Book-and-Podcast-Whispers): monthly book reflections and daily M&A Science notes | Ideas from books and practitioners, through my own lens |
+| 📚 **What I'm learning and reading** | My notes repo, [Learn and Reflect](https://github.com/BossDragon1120/Learn-and-Reflect): courses, meetups, research, monthly books and daily M&A Science episodes | Evergreen explainers: if I learned it, I teach it |
 
 The learning inputs are the flywheel: every course I take and every book I read produces notes, and those notes become videos.
 
@@ -65,14 +64,14 @@ Every format is designed for TikTok before any other platform:
 | ⑤ Publish | `tiktok-poster` | Agent | All | 💡 Idea |
 | ⑤ Learn | `engagement-tracker` | Agent | All, plus inputs | 💡 Idea |
 
-**How the notes become videos:** in the notes repo, each `## Teachable moments` bullet and each glossary term in a note marked `status: done` is a candidate video. `learning-notes-intake` picks the best ones, sends each to the matching script skill, and sets the note's `video` field so nothing gets made twice. See the [notes repo README](https://github.com/BossDragon1120/Upskilling-and-Subject-Matter-Expertise#from-notes-to-videos) for the full set of rules.
+**How the notes become videos:** in the notes repo, each `## Teachable moments` bullet and each glossary term in a note marked `status: done` is a candidate video. `learning-notes-intake` picks the best ones, sends each to the matching script skill, and sets the note's `video` field so nothing gets made twice. See the [notes repo README](https://github.com/BossDragon1120/Learn-and-Reflect#from-notes-to-videos) for the full set of rules.
 
 ## Install
 
 **Claude Code (whole pipeline as a plugin):**
 ```
-/plugin marketplace add BossDragon1120/Little-Panda-Education
-/plugin install little-panda-education@little-panda-education
+/plugin marketplace add BossDragon1120/Little-Panda-Studio
+/plugin install little-panda-studio@little-panda-studio
 ```
 
 **Claude Code (one piece at a time):** copy `skills/<name>/` to `~/.claude/skills/`, or copy `agents/<name>.md` to `~/.claude/agents/`.
@@ -85,7 +84,7 @@ Every format is designed for TikTok before any other platform:
 agents/            stages that run on their own (scouts, notes intake, assembler, poster, tracker)
 skills/            house formats (scripts and slides for each series)
 series/            premise, look and status for each series
-episodes/          finished scripts, one per episode: episodes/<series>/YYYY-MM-DD-NNN-<slug>.md
+episodes/          the finished work, one file per video with its theme and TikTok link (see episodes/README.md)
 .claude-plugin/    plugin and marketplace manifests
 ```
 
@@ -101,6 +100,6 @@ episodes/          finished scripts, one per episode: episodes/<series>/YYYY-MM-
 
 ## About
 
-Built by a strategy and M&A integration professional who works on AI adoption. Little Panda Education is my working lab for designing agentic workflows that keep a human in the loop.
+Built by a strategy and M&A integration professional who works on AI adoption. Little Panda Studio is my working lab for designing agentic workflows that keep a human in the loop.
 
 MIT licensed.

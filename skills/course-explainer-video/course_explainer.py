@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Course Explainer video renderer (Little Panda Education house look).
+"""Course Explainer video renderer (Little Panda Studio house look).
 
 Frosted text panel over a soft dusk-gradient background, 1080x1920, 30 fps, silent for voiceover.
 This file holds the look and the drawing helpers. Each video is a small Python file that defines

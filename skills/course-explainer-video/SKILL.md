@@ -5,7 +5,7 @@ description: Use when turning course or learning notes into a Course Explainer (
 
 # Course Explainer: video renderer
 
-The go-forward standard for Little Panda Education explainers made from notes (Course Explainers, and AI Vocab until it has its own skill). It turns one module's notes into a vertical video with no audio: the creator records the voiceover to the scene start times.
+The go-forward standard for Little Panda Studio explainers made from notes (Course Explainers, and AI Vocab until it has its own skill). It turns one module's notes into a vertical video with no audio: the creator records the voiceover to the scene start times.
 
 - [`course_explainer.py`](course_explainer.py) holds the look, the drawing helpers and the render loop. Change it only to change the look for every video.
 - Each video is one small Python file that defines `META`, `DUR` and `SCENES`. Start from [`examples/agentic-ai-m5-autonomous-agents.py`](examples/agentic-ai-m5-autonomous-agents.py).
@@ -31,7 +31,7 @@ One idea per scene. Show it, don't list it: each scene needs a moving diagram, n
 `label(d, t, text)`, `title(d, t, text)`, `rise(...)` (fade-and-rise text), `para(...)` (wrapped text), `box(...)` (white card), `chip(...)`, `node(...)` (circle with a letter), `arrow(...)`, `check(...)`, `fit(font, text, maxw, size)` (shrinks to fit), `prog(t, start, dur)` (eased 0→1). Every scene is `def s_name(d, t)` where `t` is seconds into the scene and `d` draws on a transparent layer; pass the fade value `a` as the alpha to every draw call.
 
 ## Steps
-1. **Get the ideas.** Read the module note (in Upskilling-and-Subject-Matter-Expertise, or notes the creator pastes). Pick the 3–5 ideas that teach best. Put only claims from the notes on screen; mark any example you invent (sample code, sample steps, role names) as illustrative when you hand off.
+1. **Get the ideas.** Read the module note (in Learn-and-Reflect, or notes the creator pastes). Pick the 3–5 ideas that teach best. Put only claims from the notes on screen; mark any example you invent (sample code, sample steps, role names) as illustrative when you hand off.
 2. **Install fonts** (once per machine), same as `deal-decoded-video`:
    ```bash
    mkdir -p ~/dd-fonts && cd ~/dd-fonts
@@ -48,4 +48,4 @@ One idea per scene. Show it, don't list it: each scene needs a moving diagram, n
 - Nothing on screen that isn't in the notes, except clearly illustrative examples, which you flag.
 - Name the course and module on screen (hook and source line).
 - Don't commit rendered MP4s to this repo.
-- Save each video's final voiceover transcript and TikTok caption next to its scene file as `examples/<file>.md`.
+- Once the creator has recorded it, file the final voiceover transcript, caption and sources as an episode: `episodes/<series>/YYYY-MM-DD-NNN-<slug>.md`, with the header in `episodes/README.md`. The scene file stays in `examples/`.

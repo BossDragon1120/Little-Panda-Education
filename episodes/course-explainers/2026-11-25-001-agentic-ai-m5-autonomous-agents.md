@@ -1,3 +1,13 @@
+---
+series: course-explainers
+number: 1
+title: "Patterns for autonomous agents"
+theme: ai                   # business | leadership | tech | ai | m&a
+date: 2026-11-25
+source: "Andrew Ng, Agentic AI (DeepLearning.AI), Module 5"
+tiktok: ""                  # paste the TikTok link once posted
+---
+
 # Agentic AI, Module 5: Patterns for autonomous agents
 
 Final video (kept outside the repo): `agentic-ai-m5-voiced.mp4` (1:53, 1080x1920, your voiceover, Presidio photo background).

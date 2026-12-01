@@ -1,11 +1,11 @@
 {
-  "name": "little-panda-education",
-  "description": "Agents and skills behind the Little Panda Education TikTok account: Business, Tech and AI explainers, from news scouting and course notes to script, slides and video.",
+  "name": "little-panda-studio",
+  "description": "Agents and skills behind the Little Panda TikTok: Business, Tech, AI and M&A explainers, from news scouting and course notes to script, slides and video.",
   "version": "0.1.0",
   "author": {
     "name": "BossDragon1120"
   },
-  "repository": "https://github.com/BossDragon1120/Little-Panda-Education",
+  "repository": "https://github.com/BossDragon1120/Little-Panda-Studio",
   "license": "MIT",
   "keywords": [
     "education",
