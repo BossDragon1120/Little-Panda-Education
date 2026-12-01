@@ -5,6 +5,7 @@ title: "Patterns for autonomous agents"
 theme: ai                   # business | leadership | tech | ai | m&a
 date: 2026-11-25
 source: "Andrew Ng, Agentic AI (DeepLearning.AI), Module 5"
+hook_pattern: what-if
 tiktok: ""                  # paste the TikTok link once posted
 ---
 

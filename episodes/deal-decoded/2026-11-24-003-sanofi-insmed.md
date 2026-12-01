@@ -5,6 +5,7 @@ title: "Sanofi buys Insmed"
 theme: m&a                  # business | leadership | tech | ai | m&a
 date: 2026-11-24
 source: "Sanofi 6-K and Insmed 8-K deal releases"
+hook_pattern: surprising-fact
 tiktok: ""                  # paste the TikTok link once posted
 ---
 

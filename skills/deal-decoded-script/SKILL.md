@@ -24,7 +24,7 @@ Use these timestamped sections, in this order:
 
 | # | Section | What it does |
 |---|---|---|
-| 0 | **Hook** (0–5 s) | A surprising angle on the deal, plus a short **on-screen line** |
+| 0 | **Hook** (0–5 s) | A surprising angle on the deal, plus a short **on-screen line**. Write it with the `tiktok-hook` skill (options, then the strongest) |
 | 1 | **Who's buying** | What the buyer does, through an everyday analogy |
 | 2 | **Who's being bought** | What the target does, through an analogy from the same world as #1 |
 | 3 | **My synergy hypothesis** | Why 1 + 1 > 2, framed as *my* hypothesis, not fact |
