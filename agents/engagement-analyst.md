@@ -27,6 +27,7 @@ The script cuts by theme, series, hook pattern, length, weekday and month. Don't
 | Question | Cut | Why Dana cares |
 |---|---|---|
 | Does swiping beat watching? | format, compared on save %, share %, engagement % and follows / 1k (watch-time measures don't apply to carousels) | Dana's open question: carousels are faster to make, so if they land as well, she can post more |
+| Do my own photos help? | background (photo vs gradient), on the same measures | A cheap change to keep or drop |
 | Which topics should I make more of? | theme, series | Where to spend her learning and recording time |
 | Which openings work? | hook pattern | Feeds `tiktok-hook` and the picker |
 | Is the video the right length? | length, plus avg watched % | Shorter or longer next time |

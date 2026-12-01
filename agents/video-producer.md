@@ -20,7 +20,7 @@ One of:
 - Reread the source note or filing. Everything on screen must come from it. List anything illustrative (sample code, example roles) so it can be flagged at hand-off.
 
 ## 2. Render it
-**Carousel?** If Dana chose the carousel format, load `explainer-carousel` and follow it: write the slides, render, look at every slide, check every word against the source. There's no voiceover, so skip steps 3–4: send Dana the slides, caption and hashtags for approval, then go to step 5 with `format: carousel` and `slides:` in the header instead of `length_s`.
+**Carousel?** If Dana chose the carousel format, load `explainer-carousel` and follow it (on one of her photos if she gives one, recording `background: photo`): write the slides, render, look at every slide, check every word against the source. There's no voiceover, so skip steps 3–4: send Dana the slides, caption and hashtags for approval, then go to step 5 with `format: carousel` and `slides:` in the header instead of `length_s`.
 
 **Video?** Pick the skill by series:
 
