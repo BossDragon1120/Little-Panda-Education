@@ -61,9 +61,10 @@ Every format is designed for TikTok before any other platform:
 | ③ Slides + ④ Video | [`deal-decoded-video`](skills/deal-decoded-video) | Skill | Deal Decoded | ✅ Built (silent video; voiceover added by me) |
 | ③ Slides | `ai-vocab-slides` | Skill | AI Vocab | 🛠️ Planned |
 | ③ Slides + ④ Video | [`course-explainer-video`](skills/course-explainer-video) | Skill | Course Explainers, AI Vocab | ✅ Built (silent video; voiceover added by me) |
-| ④ Assemble | `video-assembler` | Agent | All | 🛠️ Planned |
+| ③–④ Produce | [`video-producer`](agents/video-producer.md) | Agent | All | ✅ Built (from my pick to a filed episode) |
 | ⑤ Publish | `tiktok-poster` | Agent | All | 💡 Idea |
-| ⑤ Learn | `engagement-tracker` | Agent | All, plus inputs | 💡 Idea |
+| ⑤ Learn | [`engagement-analyst`](agents/engagement-analyst.md) | Agent | All, plus topic-picker | ✅ Built (needs metrics) |
+| ⑤ Learn | [`engagement-report`](skills/engagement-report) | Skill | engagement-analyst | ✅ Built |
 
 **How the notes become videos:** in [Learn and Reflect](https://github.com/BossDragon1120/Learn-and-Reflect), each polish skill ends a note with `## Teachable moments`. For notes marked `status: done`, `topic-picker` shortlists the 3–5 best ideas, writes hook options with `tiktok-hook`, and sends them to me. Only the ones I pick get made, with `course-explainer-video`, and each note's `video` field is updated so nothing gets made twice.
 
@@ -82,8 +83,11 @@ Every format is designed for TikTok before any other platform:
 ## Repo layout
 
 ```
-agents/            stages that run on their own (scout, topic picker, assembler, poster, tracker)
+agents/            the team: scout, topic-picker, video-producer, (poster), engagement-analyst
 ideas/             topic-picker shortlists, one file per run
+metrics/           TikTok numbers, one snapshot file per reading
+reports/           weekly engagement reports
+insights.md        what's working now (read by topic-picker)
 skills/            house formats (scripts and slides for each series)
 series/            premise, look and status for each series
 episodes/          the finished work, one file per video with its theme and TikTok link (see episodes/README.md)

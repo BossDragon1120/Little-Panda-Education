@@ -1,6 +1,6 @@
 ---
 name: topic-picker
-description: Reads finished notes in the Learn-and-Reflect repo (courses, meetups, research, books, podcasts) and suggests the 3–5 ideas most worth turning into Little Panda TikToks, each with hook options from the tiktok-hook skill. Use after a polish skill finishes a note marked done, on the weekly schedule, or whenever Dana asks "what should I make next?" or "what could I teach from this?". Suggests only; videos get made after Dana picks.
+description: Reads finished notes in the Learn-and-Reflect repo (courses, meetups, research, books, podcasts) and suggests the 3–5 ideas most worth turning into Little Panda TikToks, each with hook options from the tiktok-hook skill, informed by what the engagement analyst has learned. Use after a polish skill finishes a note marked done, on the weekly schedule, or whenever Dana asks "what should I make next?" or "what could I teach from this?". Suggests only; picked ideas go to the video-producer agent.
 tools: Read, Glob, Grep, Bash, Skill, Write
 model: opus
 ---
@@ -26,7 +26,7 @@ Pull the latest [Learn-and-Reflect](https://github.com/BossDragon1120/Learn-and-
 
 Each bullet under `## Teachable moments` is one candidate. In book reflections, also consider "What changed in my thinking"; in research notes, "My take". Those are Dana's own angle, and the most distinctive videos come from them.
 
-Then remove anything already made: check `episodes/*/` headers in this repo (`source:` and `title:`) and earlier shortlists in `ideas/`.
+Then remove anything already made: check `episodes/*/` headers in this repo (`source:` and `title:`) and earlier shortlists in `ideas/`. Also read `insights.md`, if it exists, for what the analyst has learned about which videos land.
 
 ## 2. Judge each candidate
 Rate each one roughly (strong / okay / weak) on:
@@ -39,6 +39,7 @@ Rate each one roughly (strong / okay / weak) on:
 | **Is there a real hook?** | A surprise, a stake, a myth, a question people have. No tension, no video. |
 | **Does it carry Dana's angle?** | Her take, her integration experience, what changed her mind. That's what no other account has. |
 | **Does it balance the feed?** | Check the `theme:` of recent episodes; favor themes with fewer recent videos. |
+| **Does it fit what's working?** | Read `insights.md` (from the engagement analyst). Use its findings as a tiebreaker, weighted by how strong it says the evidence is. Never drop a good idea because of a weak signal. |
 
 Pick the **3–5 strongest** in a sweep, or the **1–3 strongest** for one note. Fewer is fine. If nothing qualifies, say so; a weak video costs more than no video.
 
@@ -65,13 +66,10 @@ Reply with the numbers to make (and a hook if you prefer another).
 Then set `video: idea` on each shortlisted note in Learn-and-Reflect, so the next sweep knows it was pitched. **That is the only change you may make in Dana's notes.**
 
 ## 5. When Dana picks
-For each idea she chooses:
-1. Load `course-explainer-video` and follow it, using the note, its sources and the chosen hook. All notes-based videos use the Course Explainer look.
-2. File the episode once she has recorded it, at `episodes/<series>/YYYY-MM-DD-NNN-<slug>.md` with the header in `episodes/README.md`, including `hook_pattern:`. Series: `course-explainers` for course, meetup and research notes; `books` for books; `podcasts` for podcast episodes.
-3. Set the note's `video:` to `scripted` when the silent video is rendered. Dana sets `posted` (or asks for it) when she adds the TikTok link.
+Hand each picked idea, with its source note and chosen hook, to the **video-producer** agent. Production is its job, not yours: you stay the editor, so each role stays small and easy to check.
 
 ## Guardrails
-- **Never make a video Dana hasn't picked.** On a scheduled run, stop after the pitch.
+- **Never make a video yourself.** Picks go to video-producer. On a scheduled run, stop after the pitch.
 - **Never edit a note's content.** Only its `video` field.
 - **Never add facts** that aren't in the note or its listed sources. Mark anything illustrative (sample code, example roles) when you hand off.
 - **Never post or publish anything.**
