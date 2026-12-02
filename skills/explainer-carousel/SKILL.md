@@ -31,7 +31,8 @@ Dana wants each post to look different and interesting, not a template repeated.
 1. **Find the idea in the subject.** Ask what object or screen from the topic's own world the post could behave like: a video game's player-select screen for single-player vs multiplayer AI, a dictionary card for a word's origin, a subway map for a process, a receipt for a deal's numbers, a lab notebook for an experiment. That idea sets the layout, palette and type.
 2. **Check the last few posts.** Read `look:` in the newest episode headers and don't reuse a look, palette or layout from the last 3 posts.
 3. **Build it as a theme** in the carousel file: `META['base']` returns the 1080×1920 background (and handles `--photo`, e.g. by duotoning the photo into the palette so any picture looks on-brand), `META['chrome']` draws the top bar and swipe cue, and the slides draw on the full canvas. Extra fonts come from `@fontsource` the same way as the house fonts. [`examples/multiplayer.py`](examples/multiplayer.py) is a full example; the frosted card (`daemon.py`, `git.py`) is just one look among many.
-4. **Record it:** `look: <short-name>` in the episode header (e.g. `look: player-select`).
+4. **Fit the photo, when there is one.** Take the palette from the photo itself (sample its sky, water, stone, light), keep the photo's natural colours if they're good or duotone it if they fight the design, and put a dark plate behind any text that sits on a busy part of the picture. `multiplayer.py` shows both: `PALETTE=night` duotones, `PALETTE=cliffs` keeps a Marin cliffs photo natural with teal, rust and sand pulled from it.
+5. **Record it:** `look: <short-name>` in the episode header (e.g. `look: player-select`).
 
 What stays the same on every post, whatever the look: the series label, the slide counter and progress, the swipe cue, the safe zones, a source line on every factual slide, body text at 36 px or larger with strong contrast, and the honesty rules below.
 
