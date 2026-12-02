@@ -14,6 +14,7 @@ Every episode starts with this header:
 series: deal-decoded | course-explainers | books | podcasts
 format: video     # video | carousel
 background: gradient   # gradient | photo (carousels can sit on one of my photos)
+look: frosted     # short name of this post's design; every post gets a fresh one
 number: 3
 title: "Sanofi buys Insmed"
 theme: business | leadership | tech | ai | m&a

@@ -14,6 +14,11 @@ A slide is `def s_name(d, t)`, exactly like a Course Explainer scene. It's drawn
 t = DONE, so every fade has finished: the slide is the scene's final frame. That means a
 video scene can become a slide, and a slide can be animated later for a video.
 
+Themes: by default slides sit on the Course Explainer frosted card. A carousel can bring its own
+look instead by putting two functions in META: 'base' (returns the 1080x1920 background, and can
+read the BG photo path) and 'chrome' (draws the top bar and swipe cue: chrome(d, i, n)). Its
+slides then draw on the full canvas. See examples/multiplayer.py.
+
 Env: FONT_DIR (default ~/dd-fonts), BG=/path/photo.jpg to swap the background for a photo.
 """
 import sys, os, argparse, importlib.util
@@ -75,11 +80,16 @@ def photo_base(scale, alpha):
 def render(outdir, scale=1.0, alpha=214):
     os.makedirs(outdir, exist_ok=True)
     n, files = len(CAROUSEL.SLIDES), []
-    photo = scale != 1.0 or alpha != 214
+    themed = callable(CAROUSEL.META.get('base')) and callable(CAROUSEL.META.get('chrome'))
+    photo = not themed and (scale != 1.0 or alpha != 214)
     if photo: pbase, (cx0, cy0, cx1, cy1) = photo_base(scale, alpha)
+    if themed: tbase = CAROUSEL.META['base']().convert('RGBA')
     for i, slide in enumerate(CAROUSEL.SLIDES):
         lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
-        if not photo:
+        if themed:
+            CAROUSEL.META['chrome'](d, i, n); slide(d, DONE)
+            img = Image.alpha_composite(tbase, lay)
+        elif not photo:
             chrome(d, i, n); slide(d, DONE)
             img = Image.alpha_composite(ce.BASE, lay)
         else:
