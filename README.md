@@ -67,6 +67,8 @@ Every format is designed for TikTok before any other platform:
 | ⑤ Learn | [`engagement-analyst`](agents/engagement-analyst.md) | Agent | All, plus topic-picker | ✅ Built (needs metrics) |
 | ⑤ Learn | [`engagement-report`](skills/engagement-report) | Skill | engagement-analyst | ✅ Built |
 
+**House style: a fresh look every post.** Each post gets its own design drawn from its topic (a game screen, a dictionary card, a subway map), never the same template twice in a row. What stays constant is the series label, the swipe cue, readability and the sourcing rules.
+
 **How the notes become videos:** in [Learn and Reflect](https://github.com/BossDragon1120/Learn-and-Reflect), each polish skill ends a note with `## Teachable moments`. For notes marked `status: done`, `topic-picker` shortlists the 3–5 best ideas, writes hook options with `tiktok-hook`, and sends them to me. Only the ones I pick get made, with `course-explainer-video`, and each note's `video` field is updated so nothing gets made twice.
 
 ## Install

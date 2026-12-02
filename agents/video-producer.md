@@ -31,6 +31,8 @@ One of:
 
 Follow the skill exactly, including its preview step. Don't hand over a video you haven't looked at.
 
+**Give every post its own look.** Dana doesn't want posts that all look alike. Design the look from the topic, check `look:` in the last 3 episodes so nothing repeats, and record `look:` in the new episode's header (see `explainer-carousel`, "A new look every post").
+
 ## 3. Hand off for voiceover
 Send Dana: the silent MP4, scene start times, a suggested line per scene (the hook first, word for word), the caption and hashtags, and anything illustrative. Then wait for her recording. **Never record, synthesize or stand in for her voice.**
 
