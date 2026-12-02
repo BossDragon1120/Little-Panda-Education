@@ -7,6 +7,8 @@ description: Use when turning course or learning notes into a Course Explainer (
 
 > For a swipe version of the same idea (still slides, no voiceover), use [`explainer-carousel`](../explainer-carousel/SKILL.md). Both share these drawing helpers.
 >
+> **Safe zone:** the renderer scales the top bar and panel into TikTok's safe band (x 64–944, y 410–1430), clear of the top tabs, side buttons and caption, and only the background fills the screen. Lay scenes out as before.
+>
 > **Every post should look different.** This renderer has one built-in look (the frosted dusk panel) plus `BG=` photo backgrounds, so vary the photo and the accent colours per video, and check `look:` in recent episode headers. Full per-post themes, like the carousel's `base`/`chrome`, aren't built for video yet.
 
 The go-forward standard for Little Panda Studio explainers made from notes (Course Explainers, and AI Vocab until it has its own skill). It turns one module's notes into a vertical video with no audio: the creator records the voiceover to the scene start times.

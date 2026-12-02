@@ -7,8 +7,11 @@ same idea look like one series. Each carousel is a small Python file that define
 SLIDES (see examples/). Usage:
 
   python3 explainer_carousel.py examples/daemon.py            # writes <output>/01.png ... and sheet.png
-  python3 explainer_carousel.py examples/daemon.py --photo sf.jpg --scale 0.86 --alpha 150 --out out/daemon-sf
-      photo background, smaller and more see-through text card (scale 0.6-1.0, alpha 0-255; default 1.0 / 214)
+  python3 explainer_carousel.py examples/daemon.py --photo ../../../assets/photos/<photo>.jpg --alpha 150 --out out/daemon-photo
+      photo background; --alpha makes the frosted card more see-through (0-255, default 214); --scale (<1) shrinks it further
+
+Every slide is laid out in design coordinates, then its whole text layer is scaled into SAFE, the
+band of the screen TikTok doesn't cover. The background always fills the screen.
 
 A slide is `def s_name(d, t)`, exactly like a Course Explainer scene. It's drawn once with
 t = DONE, so every fade has finished: the slide is the scene's final frame. That means a
@@ -30,19 +33,33 @@ import course_explainer as ce
 from course_explainer import *  # look, palette, fonts and helpers: T, rise, para, box, chip, node, arrow, check, fit, wrap, label, title
 
 DONE = 99.0           # draw every slide fully built
-SAFE_BOTTOM = 1370    # keep slide content above this line: the swipe cue sits below it, TikTok's caption below that
+SAFE_BOTTOM = 1370    # in design coordinates: keep slide content above this line (the swipe cue sits below it)
+# TikTok's safe band on the real 1080x1920 screen (same as deal-decoded-video): clear of the
+# Following / For You row and search icon at the top, the like/comment/share buttons on the right,
+# and the caption at the bottom. Every slide's text layer is scaled to fit inside it.
+SAFE = (64, 410, 944, 1430)
+FROST_BOX = (PX0, 200, PX1, PY1)   # design area of the frosted look: top bar + panel
+THEME_BOX = (30, 200, 1050, 1480)  # default design area of a themed look (override with META['box'])
 CAROUSEL = None       # the loaded carousel module
 
 
+def fit_safe(box, extra=1.0):
+    """Where a design box lands on screen: scaled to fit the safe band, centered. Returns (x0, y0, x1, y1)."""
+    bw, bh = box[2] - box[0], box[3] - box[1]; sw, sh = SAFE[2] - SAFE[0], SAFE[3] - SAFE[1]
+    s = min(sw / bw, sh / bh) * extra; w, h = int(bw * s), int(bh * s)
+    x = SAFE[0] + (sw - w) // 2; y = SAFE[1] + (sh - h) // 2
+    return (x, y, x + w, y + h)
+
+
 def chrome(d, i, n):
-    """Series label, slide counter, one progress segment per slide, and the swipe cue."""
+    """Series label, slide counter, one progress segment per slide, and the swipe cue (drawn on the panel)."""
     meta = CAROUSEL.META
-    T(d, (X0 - 20, 238), meta.get('series', 'LITTLE PANDA'), M(30, 800), WHITE, 1, 'lm')
-    T(d, (X1 + 20, 238), f'{i + 1} / {n}', M(28, 700), (225, 228, 240), 1, 'rm')
+    T(d, (X0 - 20, 248), meta.get('series', 'LITTLE PANDA'), M(30, 800), INK, 1, 'lm')
+    T(d, (X1 + 20, 248), f'{i + 1} / {n}', M(28, 700), DIM, 1, 'rm')
     gap = 8; sw = (X1 - X0 + 40 - gap * (n - 1)) / n
     for k in range(n):
         x = X0 - 20 + k * (sw + gap)
-        d.rounded_rectangle((x, 292, x + sw, 299), 3, fill=(255, 255, 255, 255 if k <= i else 90))
+        d.rounded_rectangle((x, 302, x + sw, 309), 3, fill=ACC if k <= i else LINE)
     if i < n - 1:
         T(d, (X1 - 56, 1400), meta.get('swipe', 'SWIPE'), M(26, 800), ACC, 1, 'rm')
         arrow(d, X1 - 44, 1400, X1, 1400, ACC, 1, w=4, head=13)  # drawn: the mono font has no arrow glyph
@@ -58,47 +75,33 @@ def load(path):
     ce.build_static()
 
 
-def photo_base(scale, alpha):
-    """Background photo with a smaller, more see-through frosted card. Returns (base, card box)."""
-    bg = ce.make_bg()  # uses BG (the photo), cropped to 9:16
-    shade = Image.new('RGBA', (W, H), (0, 0, 0, 0)); sd = ImageDraw.Draw(shade)
-    for y in range(0, 400): sd.line((0, y, W, y), fill=(0, 0, 0, int(130 * (1 - y / 400))))
-    base = Image.alpha_composite(bg.convert('RGBA'), shade)
-    cw, chh = int((PX1 - PX0) * scale), int((PY1 - PY0) * scale)
-    x0 = (W - cw) // 2; y0 = max(330, min(1445 - chh, 330 + (1445 - 330 - chh) // 2))
-    box_ = (x0, y0, x0 + cw, y0 + chh)
-    sh = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle((x0, y0 + 12, x0 + cw, y0 + chh + 12), int(44 * scale), fill=(0, 0, 0, 80))
+def frost_base(rect, alpha):
+    """Full-bleed background (gradient, or the BG photo) with a frosted card at rect."""
+    bg = ce.make_bg(); x0, y0, x1, y1 = rect; r = int(44 * (x1 - x0) / (PX1 - PX0))
+    base = bg.convert('RGBA')
+    sh = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle((x0, y0 + 12, x1, y1 + 12), r, fill=(0, 0, 0, 80))
     base = Image.alpha_composite(base, sh.filter(ImageFilter.GaussianBlur(18)))
-    region = bg.crop(box_).filter(ImageFilter.GaussianBlur(22))
+    region = bg.crop(rect).filter(ImageFilter.GaussianBlur(22))
     frost = Image.alpha_composite(region.convert('RGBA'), Image.new('RGBA', region.size, (250, 250, 253, alpha)))
-    mask = Image.new('L', region.size, 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, cw - 1, chh - 1), int(44 * scale), fill=255)
+    mask = Image.new('L', region.size, 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, x1 - x0 - 1, y1 - y0 - 1), r, fill=255)
     base.paste(frost, (x0, y0), mask)
-    ImageDraw.Draw(base).rounded_rectangle(box_, int(44 * scale), outline=(255, 255, 255, 200), width=2)
-    return base, box_
+    ImageDraw.Draw(base).rounded_rectangle(rect, r, outline=(255, 255, 255, 200), width=2)
+    return base
 
 
 def render(outdir, scale=1.0, alpha=214):
+    """Draw each slide in design coordinates, then fit its text layer into TikTok's safe band."""
     os.makedirs(outdir, exist_ok=True)
     n, files = len(CAROUSEL.SLIDES), []
     themed = callable(CAROUSEL.META.get('base')) and callable(CAROUSEL.META.get('chrome'))
-    photo = not themed and (scale != 1.0 or alpha != 214)
-    if photo: pbase, (cx0, cy0, cx1, cy1) = photo_base(scale, alpha)
-    if themed: tbase = CAROUSEL.META['base']().convert('RGBA')
+    box = CAROUSEL.META.get('box', THEME_BOX) if themed else FROST_BOX
+    rect = fit_safe(box, scale)
+    base = CAROUSEL.META['base']().convert('RGBA') if themed else frost_base(rect, alpha)
     for i, slide in enumerate(CAROUSEL.SLIDES):
         lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
-        if themed:
-            CAROUSEL.META['chrome'](d, i, n); slide(d, DONE)
-            img = Image.alpha_composite(tbase, lay)
-        elif not photo:
-            chrome(d, i, n); slide(d, DONE)
-            img = Image.alpha_composite(ce.BASE, lay)
-        else:
-            slide(d, DONE)  # drawn at full size on the panel, then shrunk onto the card
-            top = Image.new('RGBA', (W, H), (0, 0, 0, 0)); chrome(ImageDraw.Draw(top), i, n)
-            card = top.crop((PX0, PY0, PX1, PY1)); content = lay.crop((PX0, PY0, PX1, PY1))  # card keeps the swipe cue
-            card = Image.alpha_composite(card, content).resize((cx1 - cx0, cy1 - cy0), Image.LANCZOS)
-            header = top.crop((0, 0, W, PY0))
-            img = pbase.copy(); img.alpha_composite(header, (0, 0)); img.alpha_composite(card, (cx0, cy0))
+        (CAROUSEL.META['chrome'] if themed else chrome)(d, i, n); slide(d, DONE)
+        layer = lay.crop(box).resize((rect[2] - rect[0], rect[3] - rect[1]), Image.LANCZOS)
+        img = base.copy(); img.alpha_composite(layer, rect[:2])
         p = os.path.join(outdir, f'{i + 1:02d}.png')
         img.convert('RGB').save(p, optimize=True); files.append(p)
     # contact sheet for review: every slide side by side

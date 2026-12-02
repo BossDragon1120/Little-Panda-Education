@@ -20,6 +20,11 @@ W, H, FPS = 1080, 1920, 30
 FD = os.environ.get('FONT_DIR', os.path.expanduser('~/dd-fonts'))
 PX0, PY0, PX1, PY1 = 40, 395, 984, 1445      # frosted panel
 X0, X1 = 84, 940                             # content column
+# TikTok's safe band on screen (same as deal-decoded-video): clear of the top tabs and search icon,
+# the right-side buttons and the caption. The design (top bar + panel) is drawn in the coordinates
+# above, then scaled into this band, while the background still fills the screen.
+SAFE = (64, 410, 944, 1430)
+FIT = True                                    # an example made before the safe-zone fix sets ce.FIT = False
 INK = (18, 26, 44); DIM = (92, 102, 122); ACC = (79, 70, 229); ACC2 = (236, 120, 40)
 GOOD = (16, 150, 105); RED = (214, 60, 60); LINE = (196, 202, 214); CARD = (255, 255, 255); WHITE = (255, 255, 255)
 
@@ -67,8 +72,26 @@ def make_bg():
     lay = lay.filter(ImageFilter.GaussianBlur(18)); im = Image.alpha_composite(im.convert('RGBA'), lay)
     return im.convert('RGB')
 
+def fit_safe(box):
+    bw, bh = box[2] - box[0], box[3] - box[1]; sw, sh = SAFE[2] - SAFE[0], SAFE[3] - SAFE[1]
+    s = min(sw / bw, sh / bh); w, h = int(bw * s), int(bh * s)
+    x = SAFE[0] + (sw - w) // 2; y = SAFE[1] + (sh - h) // 2
+    return (x, y, x + w, y + h)
+
+def frost_box(): return (PX0, 200, PX1, PY1)   # design area: top bar + panel
+
 def build_static():
-    global BASE
+    global BASE, RECT
+    if FIT:
+        bg = make_bg(); RECT = fit_safe(frost_box()); x0, y0, x1, y1 = RECT; r = int(44 * (x1 - x0) / (PX1 - PX0))
+        base = bg.convert('RGBA')
+        sh = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle((x0, y0 + 14, x1, y1 + 14), r, fill=(0, 0, 0, 70))
+        base = Image.alpha_composite(base, sh.filter(ImageFilter.GaussianBlur(20)))
+        region = bg.crop(RECT).filter(ImageFilter.GaussianBlur(28))
+        frost = Image.alpha_composite(region.convert('RGBA'), Image.new('RGBA', region.size, (250, 250, 253, 214)))
+        mask = Image.new('L', region.size, 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, x1 - x0 - 1, y1 - y0 - 1), r, fill=255)
+        base.paste(frost, (x0, y0), mask); ImageDraw.Draw(base).rounded_rectangle(RECT, r, outline=(255, 255, 255, 255), width=3)
+        BASE = base; return
     bg = make_bg()
     # darken top band so chrome reads on any photo
     shade = Image.new('RGBA', (W, H), (0, 0, 0, 0)); sd = ImageDraw.Draw(shade)
@@ -121,13 +144,15 @@ def node(d, cx, cy, r, text, col, a, fill=CARD, f=None):
 VIDEO = None  # the loaded video module
 def chrome(d, gt, si, lt):
     meta, dur = VIDEO.META, VIDEO.DUR
-    T(d, (X0 - 20, 238), meta.get('series', 'COURSE EXPLAINER'), M(30, 800), WHITE, 1, 'lm')
-    T(d, (X1 + 20, 238), meta['course_tag'], M(26, 700), (225, 228, 240), 1, 'rm')
+    ty, by = (248, 302) if FIT else (238, 292)          # with FIT the bar sits on the panel, so it's dark
+    ink, sub, off, on = (INK, DIM, LINE + (255,), ACC + (255,)) if FIT else (WHITE, (225, 228, 240), (255, 255, 255, 90), (255, 255, 255, 255))
+    T(d, (X0 - 20, ty), meta.get('series', 'COURSE EXPLAINER'), M(30, 800), ink, 1, 'lm')
+    T(d, (X1 + 20, ty), meta['course_tag'], M(26, 700), sub, 1, 'rm')
     n = len(dur); gap = 8; sw = (X1 - X0 + 40 - gap * (n - 1)) / n
     for i in range(n):
-        x = X0 - 20 + i * (sw + gap); d.rounded_rectangle((x, 292, x + sw, 299), 3, fill=(255, 255, 255, 90))
+        x = X0 - 20 + i * (sw + gap); d.rounded_rectangle((x, by, x + sw, by + 7), 3, fill=off)
         f = 1 if i < si else (clamp(lt / dur[si]) if i == si else 0)
-        if f > 0: d.rounded_rectangle((x, 292, x + max(sw * f, 7), 299), 3, fill=(255, 255, 255, 255))
+        if f > 0: d.rounded_rectangle((x, by, x + max(sw * f, 7), by + 7), 3, fill=on)
 
 # ---------- render loop ----------
 def bounds():
@@ -142,7 +167,11 @@ def frame(gt):
     lt = gt - B[si][0]
     lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
     chrome(d, gt, si, lt); VIDEO.SCENES[si](d, lt)
-    img = Image.alpha_composite(BASE, lay)
+    if FIT:
+        layer = lay.crop(frost_box()).resize((RECT[2] - RECT[0], RECT[3] - RECT[1]), Image.BICUBIC)
+        img = BASE.copy(); img.alpha_composite(layer, RECT[:2])
+    else:
+        img = Image.alpha_composite(BASE, lay)
     if si > 0 and lt < 0.2: img = Image.blend(img, BASE, 1 - lt / 0.2)  # short fade between scenes
     return img.convert('RGB')
 

@@ -13,7 +13,7 @@ Why a separate format: swiping makes the viewer act on every slide, each slide c
 - Slides are **1080×1920** (9:16), PNG for text and graphics. Aim for **5–8 slides**; the renderer refuses fewer than 4 or more than 10.
 - Slides are **still images**: photo mode has no animation. Motion comes from the swipe itself, so build the story so each swipe reveals the next beat (a reveal, an answer, a step).
 - Viewers can swipe or let the post auto-advance, usually with music Dana picks when she posts.
-- Keep content **above y = 1370**. The swipe cue sits just below it, and TikTok's caption and buttons cover the bottom of the screen.
+- **TikTok covers parts of the screen:** the Following / For You row and search icon at the top, the like, comment and share buttons on the right, and the caption at the bottom. The renderer handles this: you lay a slide out in design coordinates (content above y = 1370 in the design), and it scales the whole text layer into the safe band x 64–944, y 410–1430 (the same band `deal-decoded-video` uses). Only the background reaches the edges. Never draw text outside the design box.
 
 ## Story shape
 | Slide | Job | Notes |
@@ -31,7 +31,7 @@ Dana wants each post to look different and interesting, not a template repeated.
 1. **Find the idea in the subject.** Ask what object or screen from the topic's own world the post could behave like: a video game's player-select screen for single-player vs multiplayer AI, a dictionary card for a word's origin, a subway map for a process, a receipt for a deal's numbers, a lab notebook for an experiment. That idea sets the layout, palette and type.
 2. **Check the last few posts.** Read `look:` in the newest episode headers and don't reuse a look, palette or layout from the last 3 posts.
 3. **Build it as a theme** in the carousel file: `META['base']` returns the 1080×1920 background (and handles `--photo`, e.g. by duotoning the photo into the palette so any picture looks on-brand), `META['chrome']` draws the top bar and swipe cue, and the slides draw on the full canvas. Extra fonts come from `@fontsource` the same way as the house fonts. [`examples/multiplayer.py`](examples/multiplayer.py) is a full example; the frosted card (`daemon.py`, `git.py`) is just one look among many.
-4. **Fit the photo, when there is one.** Take the palette from the photo itself (sample its sky, water, stone, light), keep the photo's natural colours if they're good or duotone it if they fight the design, and put a dark plate behind any text that sits on a busy part of the picture. `multiplayer.py` shows both: `PALETTE=night` duotones, `PALETTE=cliffs` keeps a Marin cliffs photo natural with teal, rust and sand pulled from it.
+4. **Fit the photo, when there is one.** Take the palette from the photo itself (sample its sky, water, stone, light), keep the photo's natural colours if they're good or duotone it if they fight the design, and put a dark plate behind any text that sits on a busy part of the picture. `multiplayer.py` shows both: `PALETTE=night` duotones, `PALETTE=cliffs` keeps a cliffs-and-water photo natural with teal, rust and sand pulled from it.
 5. **Record it:** `look: <short-name>` in the episode header (e.g. `look: player-select`).
 
 What stays the same on every post, whatever the look: the series label, the slide counter and progress, the swipe cue, the safe zones, a source line on every factual slide, body text at 36 px or larger with strong contrast, and the honesty rules below.
@@ -55,6 +55,9 @@ python3 explainer_carousel.py examples/<slug>.py --photo /path/photo.jpg --scale
 - The photo is cropped to 9:16 from the center, and the card stays clear of TikTok's caption area.
 - Use only photos Dana took or has the rights to. Check the card text is readable on every slide; on a bright or busy photo, raise `--alpha`.
 - Record `background: photo` in the episode header (or `gradient`), so the analyst can show whether photos help.
+
+## Photos
+Every photo used in a post lives in [`assets/photos/`](../../assets/photos/). Add one with `python scripts/add_photo.py /path/to/photo.jpg <short-name>`: it fixes the rotation, strips all metadata (including GPS location), and resizes it. Then pass `--photo assets/photos/<short-name>.jpg`.
 
 ## Examples
 - [`examples/daemon.py`](examples/daemon.py): why your computer is full of daemons (myth-to-bust hook, physics diagram, myth vs fact).
