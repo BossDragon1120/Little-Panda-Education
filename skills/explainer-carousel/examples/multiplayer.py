@@ -4,8 +4,8 @@ coral VS badge on the seam, pixel-font labels, pixel-block progress. A photo (--
 into the palette so any picture looks on-brand and the text stays readable.
 Source: Learn-and-Reflect research/ai/single-vs-multiplayer-agents.md. Every fact on screen comes from that note.
 Palettes: PALETTE=night (default, photo duotoned violet) or PALETTE=cliffs (photo kept in natural
-colour; teal, rust and sand taken from Dana's Marin cliffs photo). Add a palette per photo.
-Render: [PALETTE=cliffs] python3 ../explainer_carousel.py multiplayer.py [--photo /path/photo.jpg --out out/multiplayer-photo]
+colour; teal, rust and sand taken from assets/photos/cliffs-and-water.jpg). Add a palette per photo.
+Render: PALETTE=cliffs python3 ../explainer_carousel.py multiplayer.py --photo ../../../assets/photos/cliffs-and-water.jpg --out out/multiplayer-cliffs
 """
 import os
 from PIL import Image, ImageOps, ImageFilter

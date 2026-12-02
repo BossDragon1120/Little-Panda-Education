@@ -25,6 +25,7 @@ SWITCH_TAGS = [45.16 - 41.6, 45.98 - 41.6, 46.52 - 41.6]   # TIME, MONEY, DATA a
 
 # ---------- look ----------
 INK = (17, 17, 17); YEL = (255, 210, 0); GREY = (112, 112, 110); PALE = (236, 236, 233); WH = (255, 255, 255)
+ce.FIT = False   # made before the TikTok safe-zone fix; a new video in this look should fit its design into ce.SAFE
 ce.PX0, ce.PY0, ce.PX1, ce.PY1 = 40, 435, 984, 1485     # panel centred vertically (1050 tall)
 PY0, PY1 = ce.PY0, ce.PY1
 FD = ce.FD
