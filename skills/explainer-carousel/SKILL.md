@@ -58,16 +58,21 @@ What stays the same on every post, whatever the look: the series label, the slid
 4. **Render:** `python3 explainer_carousel.py examples/<slug>.py` writes `01.png …` and `sheet.png` (all slides side by side) to the output folder.
 5. **Look at every slide** at full size, not just the sheet: nothing overlapping, nothing cut off at the panel edge, nothing below y = 1370, and every arrow and character showing correctly. Fix and re-render until clean.
 6. **Check every word against the source note.** Each fact must be in the note or its listed sources. Dana's angle must come from her take; never write something she didn't say. If a slide needs a fact the note doesn't have, add the fact and its source to the note's research section first, and say so.
-7. **Hand off** the slides, the caption and 4–6 hashtags to Dana. Rendered slides stay out of GitHub (`examples/out/` is ignored). Put the caption and hashtags together in **one fenced code block** in the reply (and in the post's caption file), exactly as they should be pasted into TikTok, so Dana can copy it in one tap:
+7. **Hand off** the slides plus a ready-to-post text box. Rendered slides stay out of GitHub (`examples/out/` is ignored). Put everything Dana pastes into TikTok in **one fenced code block**, in this order, so she can copy it in one tap (in the reply and in the post's caption file):
+   1. **Catchy title**: one line, under about 60 characters, that makes someone stop scrolling. A question or a surprising claim works; it must be true and paid off by the slides (same rules as `tiktok-hook`). It goes in TikTok's photo-post title field.
+   2. **Short description**: 1–3 plain sentences: the takeaway in everyday words, the named example if there is one, and a nudge to swipe or save. No jargon.
+   3. **Hashtags**: 4–6, the series tag first (e.g. `#AIConcepts`).
 
    ````
    ```
-   Your AI didn't change. The world did. 🧭
+   Why your AI gets worse over time 🧭
+
+   AI learns from the past. When the world changes, like it did during COVID, its answers slowly drift off course. Swipe to see why, and how it gets fixed.
 
    #AIConcepts #MachineLearning #AIExplained #TechTok #LearnOnTikTok #ArtificialIntelligence
    ```
    ````
-   Also give the hook line on its own in a second code block when it differs from the caption, so it can be reused as on-screen text or a voiceover line.
+   Also give the hook line on its own in a second code block when it differs from the title, so it can be reused as on-screen text or a voiceover line.
 
 ## Photo backgrounds
 When Dana sends a photo, the look adapts to that photo; she shouldn't have to ask for it to "look good on top".
