@@ -22,6 +22,12 @@ from explainer_carousel import *
 # default palette (no photo): graphite, warm cream, rope orange (OFF), mint (ON), lock gold
 INKD, DEEP, CREAM, OFF, ON, GOLD, FAINT = (26, 26, 34), (14, 14, 20), (248, 242, 230), (255, 130, 74), (104, 222, 168), (250, 202, 92), (170, 166, 160)
 L, R = 70, 1010
+KNOB = None   # switch knob colour when on (None = text colour)
+if os.environ.get('PALETTE') == 'dahlia':
+    # Dana's pink dahlia close-up, light version (like handoverism): blush frosted glass, colours sampled
+    # from the photo: plum text (petal shadows), dahlia rose for "off", leaf green from the corners for "on"
+    DEEP, CREAM, OFF, ON, GOLD, FAINT = (255, 247, 247), (74, 30, 50), (176, 56, 96), (56, 110, 70), (172, 82, 70), (150, 112, 120)
+    KNOB = (255, 255, 255)
 
 
 def _warmth(c):
@@ -32,6 +38,9 @@ def _warmth(c):
 def base():
     global DEEP, CREAM, OFF, ON, GOLD
     p = os.environ.get('BG')
+    crop = (float(os.environ.get('CROP_X', 0.5)), float(os.environ.get('CROP_Y', 0.5)))
+    if p and os.path.exists(p) and os.environ.get('PALETTE') == 'dahlia':
+        return photo_glass(p, META['box'], int(os.environ.get('PLATE_A', 205)), crop, (252, 232, 234), OFF)
     if p and os.path.exists(p):   # fit the look to Dana's photo (shared skill helpers)
         pc = photo_colors(p); DEEP, CREAM = pc['dark'], pc['text']
         OFF, ON = sorted((pc['accent'], pc['accent2']), key=_warmth)   # warmer accent = switched off
@@ -55,7 +64,7 @@ def switch(d, x, y, on, a=1.0, s=1.0):
     if on: d.rounded_rectangle((x, y, x + w, y + h), h / 2, fill=C(ON, a))
     else: d.rounded_rectangle((x, y, x + w, y + h), h / 2, fill=C(DEEP, a * 0.6), outline=C(OFF, a), width=int(4 * s))
     kx = x + w - h / 2 if on else x + h / 2; r = h / 2 - 7 * s
-    d.ellipse((kx - r, y + h / 2 - r, kx + r, y + h / 2 + r), fill=C(CREAM if on else OFF, a))
+    d.ellipse((kx - r, y + h / 2 - r, kx + r, y + h / 2 + r), fill=C((KNOB or CREAM) if on else OFF, a))
 
 
 def chrome(d, i, n):
