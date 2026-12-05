@@ -171,9 +171,9 @@ def s_info(d, t):
     y = para(d, DONE, 0, L, 752, "A map shows the streets as they were when it was made. If a road closes later, the map still sends you down it.", f, SAND, R - L, 49)
     y = para(d, DONE, 0, L, y + 18, "AI is the same. It learns patterns from past data. When people's habits change, its answers slowly get worse. That's drift.", fb, SAND, R - L, 49)
     # one real case, told in full
-    y0 = y + 26; tag = 'REAL EXAMPLE: SPRING 2020'
-    body = ("Overnight, people shopped differently: bulk orders, toilet paper, power tools. "
-            "AI trained on normal years had never seen that. Stock-ordering systems guessed wrong, "
+    y0 = y + 26; tag = 'REAL EXAMPLE: COVID, 2020'
+    body = ("When COVID hit, people shopped differently overnight: bulk orders, toilet paper, power tools. "
+            "AI trained on pre-COVID years had never seen that. Stock-ordering systems guessed wrong, "
             "and fraud checks had to be retuned because honest shoppers suddenly looked unusual.")
     lines = wrap(body, S(36, 500), R - L - 60); h2 = 80 + len(lines) * 46 + 18
     d.rounded_rectangle((L, y0, R, y0 + h2), 24, fill=DEEP + (225,), outline=C(TEAL, 1), width=3)
