@@ -19,6 +19,8 @@ Sources (every fact on screen):
 Render (2 slides, below the usual 4-slide floor, because Dana asked for just a hook + infographic):
   MIN_SLIDES=2 python3 ../explainer_carousel.py handoverism.py --out out/handoverism
   MIN_SLIDES=2 python3 ../explainer_carousel.py handoverism.py --photo photo.jpg --out out/handoverism-photo
+  Dana's photo (golden-hour church; crop slid right to hide parked cars):
+  CROP_X=0.85 MIN_SLIDES=2 python3 ../explainer_carousel.py handoverism.py --photo ../../../assets/photos/church-golden-hour.jpg --out out/handoverism-church
 """
 import os
 from explainer_carousel import *
