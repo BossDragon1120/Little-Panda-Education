@@ -25,7 +25,7 @@ slides then draw on the full canvas. See examples/multiplayer.py.
 Env: FONT_DIR (default ~/dd-fonts), BG=/path/photo.jpg to swap the background for a photo.
 """
 import sys, os, argparse, importlib.util
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'course-explainer-video'))
@@ -49,6 +49,57 @@ def fit_safe(box, extra=1.0):
     s = min(sw / bw, sh / bh) * extra; w, h = int(bw * s), int(bh * s)
     x = SAFE[0] + (sw - w) // 2; y = SAFE[1] + (sh - h) // 2
     return (x, y, x + w, y + h)
+
+
+# ---------- photo backgrounds: adapt the look to whatever photo Dana sends ----------
+def _lum(c): return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+def _contrast(a, b):
+    la, lb = sorted(((_lum(a) / 255) ** 2.2 + 0.05, (_lum(b) / 255) ** 2.2 + 0.05)); return lb / la
+
+
+def photo_colors(path):
+    """Palette pulled from the photo itself, safe to use on a dark glass plate.
+    Returns dict: dark (plate tint), text (warm or cool off-white), accent, accent2, warn (a red that reads on it).
+    Accents are the photo's most colourful hues, lightened until they pass 6:1 contrast on the plate."""
+    import colorsys
+    im = Image.open(path).convert('RGB'); im.thumbnail((240, 240))
+    q = im.quantize(16, method=Image.Quantize.MEDIANCUT); pal = q.getpalette()[:48]
+    counts = sorted(q.getcolors(), reverse=True)
+    cols = [(tuple(pal[i * 3:i * 3 + 3]), n) for n, i in counts]
+    darkest = min(cols, key=lambda c: _lum(c[0]))[0]
+    h, l, sat = colorsys.rgb_to_hls(*[x / 255 for x in darkest])
+    dark = tuple(int(255 * x) for x in colorsys.hls_to_rgb(h, 0.05, min(sat, 0.5)))
+    warm = sum(c[0] * n for c, n in cols) >= sum(c[2] * n for c, n in cols)
+    text = (252, 240, 220) if warm else (236, 242, 250)
+    def lift(c):
+        hh, ll, ss = colorsys.rgb_to_hls(*[x / 255 for x in c]); ss = max(ss, 0.55)
+        while True:
+            out = tuple(int(255 * x) for x in colorsys.hls_to_rgb(hh, ll, ss))
+            if _contrast(out, dark) >= 6 or ll >= 0.85: return out
+            ll += 0.03
+    vivid = sorted(cols, key=lambda c: -(colorsys.rgb_to_hsv(*[x / 255 for x in c[0]])[1] * colorsys.rgb_to_hsv(*[x / 255 for x in c[0]])[2]) * (c[1] ** 0.3))
+    accent = lift(vivid[0][0]); h1 = colorsys.rgb_to_hls(*[x / 255 for x in accent])[0]
+    accent2 = next((lift(c) for c, n in vivid[1:] if min(abs(colorsys.rgb_to_hls(*[x / 255 for x in c])[0] - h1), 1 - abs(colorsys.rgb_to_hls(*[x / 255 for x in c])[0] - h1)) > 0.12), lift((120, 200, 160)))
+    return dict(dark=dark, text=text, accent=accent, accent2=accent2, warn=(232, 70, 56))
+
+
+def photo_glass(path, box, plate_alpha=150, crop=(0.5, 0.5), tint=(16, 11, 8), outline=None):
+    """The photo kept in its natural colours, full bleed, with a smoked-glass plate exactly where the
+    slide's text layer lands (the safe band). The photo shows above and below the plate, and the plate
+    is see-through enough that the photo glows behind the text. crop=(x, y) in 0..1 slides the crop
+    window to hide clutter (Dana's rule: crop the photo, don't move the panel)."""
+    im = ImageOps.exif_transpose(Image.open(path)).convert('RGB'); s = max(W / im.width, H / im.height)
+    im = im.resize((int(im.width * s) + 1, int(im.height * s) + 1))
+    l = int((im.width - W) * crop[0]); t = int((im.height - H) * crop[1]); bg = im.crop((l, t, l + W, t + H)).convert('RGBA')
+    x0, y0, x1, y1 = fit_safe(box); x0 -= 26; x1 += 26; y0 -= 30; y1 += 20; r = 40
+    sh = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle((x0, y0 + 14, x1, y1 + 14), r, fill=(0, 0, 0, 120))
+    bg = Image.alpha_composite(bg, sh.filter(ImageFilter.GaussianBlur(20)))
+    region = bg.crop((x0, y0, x1, y1)).filter(ImageFilter.GaussianBlur(16))
+    glass = Image.alpha_composite(region, Image.new('RGBA', region.size, tuple(tint) + (plate_alpha,)))
+    mask = Image.new('L', region.size, 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, x1 - x0 - 1, y1 - y0 - 1), r, fill=255)
+    bg.paste(glass, (x0, y0), mask)
+    if outline: ImageDraw.Draw(bg).rounded_rectangle((x0, y0, x1, y1), r, outline=tuple(outline) + (150,), width=2)
+    return bg
 
 
 def chrome(d, i, n):

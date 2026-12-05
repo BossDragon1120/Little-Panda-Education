@@ -12,7 +12,9 @@ Sources (every fact on screen):
     Same article: a sauces supplier's ordering system "was never trained on a spike like this" (Pactera Edge);
     Featurespace had to adjust its fraud models for a surge in garden-equipment and power-tool buying.
 Render (2 slides, below the usual 4-slide floor, because Dana asked for just a hook + infographic):
-  MIN_SLIDES=2 python3 ../explainer_carousel.py drift.py --out out/drift
+  MIN_SLIDES=2 python3 ../explainer_carousel.py drift.py --out out/drift                                   # navy chart, no photo
+  PALETTE=bar MIN_SLIDES=2 python3 ../explainer_carousel.py drift.py --photo <bar photo> --out out/drift-bar  # final, Dana's photo
+  PALETTE=auto ... --photo <any photo>                                                                     # colours pulled from the photo
 """
 import os, math
 from PIL import Image, ImageOps, ImageFilter
@@ -25,6 +27,10 @@ PALETTES = {
     # (string-light amber, holiday red, garland green, warm cream)
     'bar': dict(NAVY=(30, 20, 14), DEEP=(16, 11, 8), SAND=(252, 238, 214), RED=(232, 70, 56), TEAL=(132, 204, 150), BUOY=(255, 196, 96), GRID=(120, 90, 60), FAINT=(214, 190, 160), PHOTO='natural'),
 }
+if os.environ.get('PALETTE') == 'auto' and os.environ.get('BG'):   # colours pulled from whatever photo is passed
+    _pc = photo_colors(os.environ['BG'])
+    PALETTES['auto'] = dict(NAVY=_pc['dark'], DEEP=_pc['dark'], SAND=_pc['text'], RED=_pc['warn'], TEAL=_pc['accent2'], BUOY=_pc['accent'],
+                            GRID=tuple(int(c * 0.45 + d * 0.55) for c, d in zip(_pc['accent'], _pc['dark'])), FAINT=tuple(int(c * 0.8) for c in _pc['text']), PHOTO='natural')
 PAL = PALETTES[os.environ.get('PALETTE', 'chart')]
 NAVY, DEEP, SAND, RED, TEAL, BUOY, GRID, FAINT = (PAL[k] for k in ('NAVY', 'DEEP', 'SAND', 'RED', 'TEAL', 'BUOY', 'GRID', 'FAINT'))
 L, R = 70, 1010   # content edges for this look
@@ -73,22 +79,9 @@ def base():
     return Image.alpha_composite(bg, ov)
 
 
-def photo_plate(p, crop_x=0.5, crop_y=0.5):
-    """Natural photo, full bleed, with a smoked-glass plate where the text layer lands (the safe band).
-    The photo's top and bottom stay clear so the lights and the room show above and below."""
-    im = ImageOps.exif_transpose(Image.open(p)).convert('RGB'); s = max(W / im.width, H / im.height)
-    im = im.resize((int(im.width * s) + 1, int(im.height * s) + 1))
-    l = int((im.width - W) * crop_x); t = int((im.height - H) * crop_y); bg = im.crop((l, t, l + W, t + H)).convert('RGBA')
-    x0, y0, x1, y1 = fit_safe(THEME_BOX); x0 -= 26; x1 += 26; y0 -= 30; y1 += 20; r = 40
-    sh = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle((x0, y0 + 14, x1, y1 + 14), r, fill=(0, 0, 0, 120))
-    bg = Image.alpha_composite(bg, sh.filter(ImageFilter.GaussianBlur(20)))
-    region = bg.crop((x0, y0, x1, y1)).filter(ImageFilter.GaussianBlur(16))
-    glass = Image.alpha_composite(region, Image.new('RGBA', region.size, DEEP + (int(os.environ.get('PLATE_A', 150)),)))
-    mask = Image.new('L', region.size, 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, x1 - x0 - 1, y1 - y0 - 1), r, fill=255)
-    bg.paste(glass, (x0, y0), mask)
-    ImageDraw.Draw(bg).rounded_rectangle((x0, y0, x1, y1), r, outline=BUOY + (150,), width=2)
-    return bg
-
+def photo_plate(p):
+    """Dana's photo, natural colours, smoked-glass plate over the text (shared helper in explainer_carousel)."""
+    return photo_glass(p, META['box'], int(os.environ.get('PLATE_A', 150)), tint=DEEP, outline=BUOY)
 
 def chrome(d, i, n):
     T(d, (L, 250), 'AI CONCEPTS', M(30, 800), SAND, 1, 'lm')

@@ -11,6 +11,7 @@ Why a separate format: swiping makes the viewer act on every slide, each slide c
 
 ## What TikTok photo mode allows
 - Slides are **1080×1920** (9:16), PNG for text and graphics. Aim for **5–8 slides**; the renderer refuses fewer than 4 or more than 10.
+- **Short post: hook + infographic.** When Dana asks for "a hook and an infographic", make exactly 2 slides: slide 1 is a short teaser (hook, one line, swipe prompt, no diagram), slide 2 carries the whole explanation. Render with `MIN_SLIDES=2`. If slide 2 can't hold the full explanation at a readable size, offer a 3rd slide rather than cutting context.
 - Slides are **still images**: photo mode has no animation. Motion comes from the swipe itself, so build the story so each swipe reveals the next beat (a reveal, an answer, a step).
 - Viewers can swipe or let the post auto-advance, usually with music Dana picks when she posts.
 - **TikTok covers parts of the screen:** the Following / For You row and search icon at the top, the like, comment and share buttons on the right, and the caption at the bottom. The renderer handles this: you lay a slide out in design coordinates (content above y = 1370 in the design), and it scales the whole text layer into the safe band x 64–944, y 410–1430 (the same band `deal-decoded-video` uses). Only the background reaches the edges. Never draw text outside the design box.
@@ -23,7 +24,21 @@ Why a separate format: swiping makes the viewer act on every slide, each slide c
 | 3–5. Story | One beat per slide | Each slide earns the next swipe: end on a question, a reveal, or "here's why". A myth-vs-fact slide works well. |
 | Last. Close | Dana's angle + ask | Why she cares (from her take only), then a save or send prompt. "Save this" fits explainers; "send this to…" fits stories. |
 
-One idea per slide, at most about 30 words of body text. If a slide needs more, it's two slides.
+One idea per slide, at most about 30 words of body text. If a slide needs more, it's two slides. (The 2-slide hook + infographic post is the exception: slide 2 holds the full explanation, so give it the words it needs.)
+
+## Explain it so a layman gets it on one read
+Dana's test: a friend with no tech background reads the slide once and could explain the idea back. Learned the hard way on the drift post (2026-12-05): two rounds of tight, jargon-labelled examples ("data drift: the questions change") lost people, because the slides were so short that the context fell out. What worked:
+
+1. **One everyday analogy carries the idea.** Pick something everyone has used (an old map that sends you down a closed road; a recipe; a GPS; a thermostat), draw it, then say in plain words how the AI is the same: "AI is the same. It learns patterns from past data. When people's habits change, its answers slowly get worse. That's drift."
+2. **One real example, named and told in full.** Name the event people remember, explicitly ("When COVID hit…", not "Spring 2020"). Tell it as a tiny story with all three parts: what changed in the world, why the AI was caught out, and what went wrong. Don't compress it into a clipped fragment.
+3. **No jargon labels.** Leave out the field's sub-type names (data drift / concept drift) unless the post is about them; if a term is needed, gloss it in the same sentence.
+4. **Don't over-compress.** Full sentences beat fragments. Context first, then the punchline.
+
+**Triple-check every example before handing off**, and rewrite until it passes all three:
+- **Relatable:** is it from ordinary life (shopping, commuting, phones, food, money) rather than a business or engineering process? Would a teenager and a grandparent both recognise it?
+- **Explicit:** does it name the thing (COVID, a holiday, a well-known app) and say what happened in plain words, with no step the reader has to infer?
+- **True:** is every part of it in the source, worded no stronger than the source? (Same honesty rules as everywhere else.)
+Say in the hand-off which analogy and example you chose and that they passed these checks.
 
 ## A new look every post
 Dana wants each post to look different and interesting, not a template repeated. So design a look for **this** topic, every time:
@@ -43,10 +58,26 @@ What stays the same on every post, whatever the look: the series label, the slid
 4. **Render:** `python3 explainer_carousel.py examples/<slug>.py` writes `01.png …` and `sheet.png` (all slides side by side) to the output folder.
 5. **Look at every slide** at full size, not just the sheet: nothing overlapping, nothing cut off at the panel edge, nothing below y = 1370, and every arrow and character showing correctly. Fix and re-render until clean.
 6. **Check every word against the source note.** Each fact must be in the note or its listed sources. Dana's angle must come from her take; never write something she didn't say. If a slide needs a fact the note doesn't have, add the fact and its source to the note's research section first, and say so.
-7. **Hand off** the slides, the caption and 4–6 hashtags to Dana. Rendered slides stay out of GitHub (`examples/out/` is ignored).
+7. **Hand off** the slides, the caption and 4–6 hashtags to Dana. Rendered slides stay out of GitHub (`examples/out/` is ignored). Put the caption and hashtags together in **one fenced code block** in the reply (and in the post's caption file), exactly as they should be pasted into TikTok, so Dana can copy it in one tap:
+
+   ````
+   ```
+   Your AI didn't change. The world did. 🧭
+
+   #AIConcepts #MachineLearning #AIExplained #TechTok #LearnOnTikTok #ArtificialIntelligence
+   ```
+   ````
+   Also give the hook line on its own in a second code block when it differs from the caption, so it can be reused as on-screen text or a voiceover line.
 
 ## Photo backgrounds
-Any slide set can sit on one of Dana's own photos (a San Francisco scene, a bar, a street) instead of the default gradient:
+When Dana sends a photo, the look adapts to that photo; she shouldn't have to ask for it to "look good on top".
+
+- **Themed looks: use `photo_glass` + `photo_colors`** (in `explainer_carousel.py`). `photo_glass(path, box)` keeps the photo in its natural colours full-bleed, with a see-through smoked-glass plate exactly where the text lands, so the photo shows above and below and glows through behind the text. `photo_colors(path)` pulls the palette from the photo (plate tint, warm or cool off-white text, and two accents taken from the photo's most colourful parts, lightened to 6:1 contrast on the plate). [`examples/drift.py`](examples/drift.py) shows both: `PALETTE=auto` builds the palette from any photo; `PALETTE=bar` is the same idea hand-tuned (string-light amber, holiday red, garland green).
+- **Look at it, then tune.** Auto colours are a starting point: if an accent comes out muddy, hand-pick it from the photo (sample the lights, sky, water, signage). Keep the plate around `PLATE_A=150` (lower shows more photo, higher reads better on busy photos).
+- **Dana's layout rules:** the panel stays centered vertically in TikTok's safe band; hide clutter by sliding the crop (`photo_glass(..., crop=(x, y))`), never by moving the panel; keep text clear of the caption area and right-side buttons.
+- **Duotone** (the photo recoloured into the post's palette, like `multiplayer.py`) is for when the photo fights the design; default to natural colours for Dana's own photos.
+
+For the default frosted card, pass the photo on the command line:
 
 ```bash
 python3 explainer_carousel.py examples/<slug>.py --photo /path/photo.jpg --scale 0.86 --alpha 150 --out out/<slug>-sf
@@ -63,3 +94,4 @@ Every photo used in a post lives in [`assets/photos/`](../../assets/photos/). Ad
 - [`examples/daemon.py`](examples/daemon.py): why your computer is full of daemons (myth-to-bust hook, physics diagram, myth vs fact).
 - [`examples/git.py`](examples/git.py): the tool behind GitHub is named after a British insult (surprising-fact hook, timeline, dictionary card).
 - [`examples/multiplayer.py`](examples/multiplayer.py): single-player vs multiplayer AI, look `player-select`: a video-game versus screen with a duotoned photo option.
+- [`examples/drift.py`](examples/drift.py): AI drift as a 2-slide hook + infographic, look `nautical-chart`: "Your AI is an old map" analogy, a fully told COVID example, and a natural photo behind smoked glass (`PALETTE=auto` or `bar`).
