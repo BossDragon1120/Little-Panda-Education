@@ -15,7 +15,7 @@ Render (2 slides):
   MIN_SLIDES=2 python3 ../explainer_carousel.py hobbling.py --out out/hobbling
   MIN_SLIDES=2 python3 ../explainer_carousel.py hobbling.py --photo /path/photo.jpg --out out/hobbling-photo
 """
-import os, colorsys
+import os
 from PIL import Image, ImageOps, ImageFilter
 from explainer_carousel import *
 
@@ -24,42 +24,20 @@ INKD, DEEP, CREAM, OFF, ON, GOLD, FAINT = (26, 26, 34), (14, 14, 20), (248, 242,
 L, R = 70, 1010
 
 
-def _vivid(rgb, v=0.92, s_min=0.55):
-    h, s, _ = colorsys.rgb_to_hsv(*(c / 255 for c in rgb))
-    return tuple(int(c * 255) for c in colorsys.hsv_to_rgb(h, max(s, s_min), v))
-
-
-def photo_palette(p):
-    """Fit the colours to Dana's photo: the plate takes the photo's darkest tone, OFF and ON take its two most
-    vivid colours that are far enough apart in hue (warmer one = OFF), each lifted so it reads on the plate.
-    Falls back to the house orange/mint when the photo is too grey or one-coloured."""
-    global INKD, DEEP, OFF, ON, GOLD, CREAM
-    im = ImageOps.exif_transpose(Image.open(p)).convert('RGB'); im.thumbnail((240, 240))
-    q = im.quantize(16, method=Image.Quantize.MEDIANCUT); pal = q.getpalette()[:48]
-    cols = [(tuple(pal[3 * i:3 * i + 3]), n) for n, i in q.getcolors()]
-    hsv = [(c, n, colorsys.rgb_to_hsv(*(x / 255 for x in c))) for c, n in cols]
-    dark = min(hsv, key=lambda t: t[2][2])[0]
-    DEEP = tuple(int(x * 0.45) for x in dark); INKD = tuple(int(x * 0.7) for x in dark)
-    vivid = sorted([t for t in hsv if t[2][1] > 0.3 and t[2][2] > 0.25], key=lambda t: -(t[2][1] * t[2][2] * (t[1] ** 0.3)))
-    warm = lambda h: min(abs(h - 0.05), 1 - abs(h - 0.05))   # distance from orange-red
-    pick = []
-    for t in vivid:
-        if all(min(abs(t[2][0] - u[2][0]), 1 - abs(t[2][0] - u[2][0])) > 0.2 for u in pick): pick.append(t)
-        if len(pick) == 2: break
-    if len(pick) == 2:
-        a, b = sorted(pick, key=lambda t: warm(t[2][0]))
-        OFF, ON = _vivid(a[0]), _vivid(b[0])
-    elif len(pick) == 1:
-        OFF = _vivid(pick[0][0])
-    light = max(hsv, key=lambda t: t[2][2])[0]
-    CREAM = tuple(int(255 * 0.8 + x * 0.2) for x in light)
-    GOLD = tuple(int((OFF[i] + 255 * 2) / 3) for i in range(3))
+def _warmth(c):
+    import colorsys
+    h = colorsys.rgb_to_hsv(*(x / 255 for x in c))[0]; return min(abs(h - 0.05), 1 - abs(h - 0.05))
 
 
 def base():
+    global DEEP, CREAM, OFF, ON, GOLD
     p = os.environ.get('BG')
-    if p and os.path.exists(p):
-        photo_palette(p); return photo_plate(p)
+    if p and os.path.exists(p):   # fit the look to Dana's photo (shared skill helpers)
+        pc = photo_colors(p); DEEP, CREAM = pc['dark'], pc['text']
+        OFF, ON = sorted((pc['accent'], pc['accent2']), key=_warmth)   # warmer accent = switched off
+        GOLD = tuple(int((OFF[i] + 255 * 2) / 3) for i in range(3))
+        crop = (float(os.environ.get('CROP_X', 0.5)), float(os.environ.get('CROP_Y', 0.5)))
+        return photo_glass(p, META['box'], int(os.environ.get('PLATE_A', 160)), crop, DEEP, GOLD)
     bg = Image.new('RGB', (W, H)); d = ImageDraw.Draw(bg)
     for y in range(H):
         k = 1 - abs(y / H - 0.5) * 2; d.line((0, y, W, y), fill=tuple(int(DEEP[i] + (INKD[i] - DEEP[i]) * k) for i in range(3)))
@@ -69,23 +47,6 @@ def base():
     for x, y, on in ((150, 150, False), (930, 1780, False), (930, 150, True), (150, 1780, False)):
         switch(d, x - 60, y - 30, on, 0.18, s=1.0)
     return Image.alpha_composite(bg, ov)
-
-
-def photo_plate(p):
-    """Natural photo, full bleed, with a smoked-glass plate (in the photo's own dark tone) where the text lands."""
-    im = ImageOps.exif_transpose(Image.open(p)).convert('RGB'); s = max(W / im.width, H / im.height)
-    im = im.resize((int(im.width * s) + 1, int(im.height * s) + 1))
-    cx, cy = float(os.environ.get('CROP_X', 0.5)), float(os.environ.get('CROP_Y', 0.5))
-    l = int((im.width - W) * cx); t = int((im.height - H) * cy); bg = im.crop((l, t, l + W, t + H)).convert('RGBA')
-    x0, y0, x1, y1 = fit_safe(META['box']); x0 -= 26; x1 += 26; y0 -= 30; y1 += 20; r = 40
-    sh = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle((x0, y0 + 14, x1, y1 + 14), r, fill=(0, 0, 0, 120))
-    bg = Image.alpha_composite(bg, sh.filter(ImageFilter.GaussianBlur(20)))
-    region = bg.crop((x0, y0, x1, y1)).filter(ImageFilter.GaussianBlur(16))
-    glass = Image.alpha_composite(region, Image.new('RGBA', region.size, DEEP + (int(os.environ.get('PLATE_A', 165)),)))
-    mask = Image.new('L', region.size, 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, x1 - x0 - 1, y1 - y0 - 1), r, fill=255)
-    bg.paste(glass, (x0, y0), mask)
-    ImageDraw.Draw(bg).rounded_rectangle((x0, y0, x1, y1), r, outline=GOLD + (150,), width=2)
-    return bg
 
 
 def switch(d, x, y, on, a=1.0, s=1.0):
@@ -125,21 +86,13 @@ def s_info(d, t):
     ft = fit(D, 'SMART, BUT HELD BACK.', R - L, 104)
     T(d, (L, 362), 'SMART, BUT ', ft, CREAM, 1); T(d, (L + tw('SMART, BUT ', ft), 362), 'HELD BACK.', ft, OFF, 1)
     f = S(38, 500); fb = S(38, 800)
-    y = para(d, DONE, 0, L, 508, "Ask a brilliant friend a hard math problem, but make them blurt out their first thought. No paper, no time to think. They'll often get it wrong.", f, CREAM, R - L, 49)
-    y = para(d, DONE, 0, L, y + 12, "AI can be the same. A smart AI held back by missing basics is \"hobbled\". Remove the limits and the same AI does much better.", fb, CREAM, R - L, 49)
-    # the switches: what a hobbled AI is missing
-    y += 18; cw = (R - L - 40) / 3
-    for k, lab in enumerate(('TIME TO THINK', 'TOOLS', 'MEMORY')):
-        x = L + k * (cw + 20)
-        d.rounded_rectangle((x, y, x + cw, y + 84), 20, fill=DEEP + (220,), outline=C(FAINT, 0.4), width=2)
-        T(d, (x + 22, y + 42), lab, fit(lambda z: M(z, 800), lab, cw - 130, 24), CREAM, 1, 'lm')
-        switch(d, x + cw - 98, y + 24, False, 1, s=0.65)
+    y = para(d, DONE, 0, L, 502, "Ask a brilliant friend a hard math problem, but make them blurt out their first thought. No paper, no time to think. They'll often get it wrong.", f, CREAM, R - L, 49)
+    y = para(d, DONE, 0, L, y + 12, "AI can be the same. A smart AI missing basics like time to think, tools or memory is \"hobbled\". Add them back and the same AI does much better.", fb, CREAM, R - L, 49)
     # the real example, told in full
-    y0 = y + 84 + 20; tag = 'REAL EXAMPLE: GOOGLE, 2022'
-    body = ("Google researchers gave their AI, PaLM, grade-school math word problems. Told to answer "
-            "straight away, it got 18% right. Then they showed it 8 problems solved step by step, so it "
-            "wrote out its steps too. Same AI, no retraining:")
-    fs = S(36, 500); lines = wrap(body, fs, R - L - 60); bh = 76; h2 = 78 + len(lines) * 46 + 2 * bh + 26
+    y0 = y + 22; tag = 'REAL EXAMPLE: GOOGLE, 2022'
+    body = ("Google gave its AI, PaLM, grade-school math word problems. Answering straight away, it got "
+            "18% right. Shown 8 problems solved step by step, it wrote out its steps too. Same AI, no retraining:")
+    fs = S(36, 500); lines = wrap(body, fs, R - L - 60); bh = 64; h2 = 78 + len(lines) * 46 + 2 * bh + 14
     d.rounded_rectangle((L, y0, R, y0 + h2), 24, fill=DEEP + (225,), outline=C(ON, 1), width=3)
     d.rounded_rectangle((L + 30, y0 + 20, L + 62 + tw(tag, M(24, 800)), y0 + 62), 21, fill=ON)
     T(d, (L + 46, y0 + 41), tag, M(24, 800), DEEP, 1, 'lm')
@@ -152,14 +105,19 @@ def s_info(d, t):
         d.rounded_rectangle((bx0, yy + 8, bx1, yy + 48), 12, fill=C(FAINT, 0.18))
         d.rounded_rectangle((bx0, yy + 8, bx0 + (bx1 - bx0) * pct / 100 * 1.4, yy + 48), 12, fill=C(col, 1))
         T(d, (R - 30, yy + 28), f'{pct}%', D(52), col, 1, 'rm')
-    yc = y0 + h2 + 16
-    assert yc + 140 < 1630, yc
-    d.rounded_rectangle((L, yc, R, yc + 100), 22, fill=OFF)
-    l1 = 'Other fixes: letting AI use a calculator or the web, or remember past chats.'
-    l2 = 'Some big AI upgrades aren\'t a bigger brain. They remove the limits.'
-    T(d, (L + 30, yc + 27), l1, fit(lambda z: S(z, 700), l1, R - L - 60, 34), DEEP, 1, 'lm')
-    T(d, (L + 30, yc + 73), l2, fit(lambda z: S(z, 800), l2, R - L - 60, 34), DEEP, 1, 'lm')
-    src = 'SOURCES: WEI ET AL. (GOOGLE) 2022 · TERM: L. ASCHENBRENNER, "SITUATIONAL AWARENESS" 2024'
+    # the flip side: too much also holds it back
+    yc = y0 + h2 + 16; tag2 = 'FLIP SIDE: TOO MUCH'
+    body2 = ("Too many tools or instructions hold an AI back too, like a junk drawer where you "
+             "can't find the scissors. In a 2025 test, an AI shown all its tools at once picked "
+             "the right one 14% of the time. Shown only the relevant one: 43%.")
+    fs2 = S(34, 600); l2s = wrap(body2, fs2, R - L - 60); h3 = 74 + len(l2s) * 43 + 14
+    assert yc + h3 + 40 < 1630, yc + h3
+    d.rounded_rectangle((L, yc, R, yc + h3), 22, fill=OFF)
+    d.rounded_rectangle((L + 30, yc + 18, L + 62 + tw(tag2, M(24, 800)), yc + 58), 20, fill=DEEP)
+    T(d, (L + 46, yc + 38), tag2, M(24, 800), OFF, 1, 'lm')
+    for k, ln in enumerate(l2s): T(d, (L + 30, yc + 74 + k * 43), ln, fs2, DEEP, 1)
+    yc += h3 - 100   # source line sits under the card
+    src = 'SOURCES: WEI ET AL. (GOOGLE) 2022 · GAN & SUN 2025 · CHROMA 2025 · TERM: ASCHENBRENNER 2024'
     T(d, (L, yc + 122), src, fit(lambda z: M(z, 700), src, R - L, 20), FAINT, 1, 'lm')
 
 
