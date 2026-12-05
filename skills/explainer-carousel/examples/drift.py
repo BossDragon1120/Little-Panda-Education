@@ -97,11 +97,11 @@ def chrome(d, i, n):
     seg = (R - L) / n
     for k in range(n): d.line((L + k * seg + 4, 292, L + (k + 1) * seg - 4, 292), fill=C(BUOY if k <= i else GRID, 1), width=6)
     if i < n - 1:
-        T(d, (R - 52, 1440), 'SWIPE', M(26, 800), BUOY, 1, 'rm')
-        arrow(d, R - 40, 1440, R, 1440, BUOY, 1, w=4, head=14)
+        T(d, (R - 52, 1560), 'SWIPE', M(26, 800), BUOY, 1, 'rm')
+        arrow(d, R - 40, 1560, R, 1560, BUOY, 1, w=4, head=14)
 
 
-META = {'series': 'AI CONCEPTS', 'output': 'out/drift', 'base': base, 'chrome': chrome}
+META = {'series': 'AI CONCEPTS', 'output': 'out/drift', 'base': base, 'chrome': chrome, 'box': (30, 200, 1050, 1630)}   # taller box: slide 2 tells the whole story
 
 
 def dashed(d, pts, col, a, w=5, on=22, off=14):
@@ -122,13 +122,13 @@ def boat(d, x, y, col, s=1.0):
 
 
 def s_hook(d, t):
-    T(d, (L, 440), 'NOTICE TO AI USERS', M(26, 800), BUOY, 1, 'lm')
-    y = 480
+    T(d, (L, 510), 'NOTICE TO AI USERS', M(26, 800), BUOY, 1, 'lm')
+    y = 550
     for ln, col in (('YOUR AI CAN', SAND), ('GET WORSE', RED), ('WITHOUT ANYONE', SAND), ('TOUCHING IT.', SAND)):
         T(d, (L, y), ln, fit(D, ln, R - L, 170), col, 1); y += 168
     T(d, (L, y + 50), 'It has a name.', S(52, 700), SAND, 1)
-    d.rounded_rectangle((L, 1290, L + 470, 1360), 35, fill=BUOY)
-    T(d, (L + 36, 1325), 'SWIPE FOR WHY', M(30, 800), DEEP, 1, 'lm'); arrow(d, L + 340, 1325, L + 430, 1325, DEEP, 1, w=6, head=18)
+    d.rounded_rectangle((L, 1360, L + 470, 1430), 35, fill=BUOY)
+    T(d, (L + 36, 1395), 'SWIPE FOR WHY', M(30, 800), DEEP, 1, 'lm'); arrow(d, L + 340, 1395, L + 430, 1395, DEEP, 1, w=6, head=18)
 
 def card(d, y, tag, col, head, body):
     f = S(38, 500)
@@ -141,29 +141,53 @@ def card(d, y, tag, col, head, body):
     for k, ln in enumerate(lines): T(d, (L + 30, y + 90 + k * 48), ln, f, SAND, 1)
     return y + h
 
+def town(d, x, y, w, h, today):
+    """A tiny street map. The 'learned' map has a dashed route home; 'today' has the same streets,
+    but the route's street is closed (red X) and there's a new road the old map doesn't know."""
+    d.rounded_rectangle((x, y, x + w, y + h), 22, fill=DEEP + (230,), outline=C(SAND, 0.5), width=2)
+    for k in range(1, 4): d.line((x + k * w / 4, y + 14, x + k * w / 4, y + h - 14), fill=C(GRID, 1), width=10)   # avenues
+    for k in range(1, 3): d.line((x + 14, y + k * h / 3, x + w - 14, y + k * h / 3), fill=C(GRID, 1), width=10)   # streets
+    sx, sy = x + w / 4, y + h - 30; ex, ey = x + 3 * w / 4, y + 30
+    route = [(sx, sy), (sx, y + h / 3), (ex, y + h / 3), (ex, ey)]
+    if today:
+        d.line((x + 20, y + h - 20, x + w - 20, y + 2 * h / 3 - 10), fill=C(TEAL, 1), width=10)            # new road
+        T(d, (x + w - 24, y + 2 * h / 3 + 26), 'NEW', M(20, 800), TEAL, 1, 'rm')
+    dashed(d, route, BUOY, 1, w=6, on=16, off=10)
+    d.ellipse((sx - 12, sy - 12, sx + 12, sy + 12), fill=C(BUOY, 1)); d.ellipse((ex - 12, ey - 12, ex + 12, ey + 12), fill=C(SAND, 1))
+    if today:   # the street the route depends on is closed
+        cx, cy = x + w / 2, y + h / 3
+        d.rounded_rectangle((cx - 34, cy - 34, cx + 34, cy + 34), 12, fill=C(RED, 1))
+        d.line((cx - 16, cy - 16, cx + 16, cy + 16), fill=C(WHITE, 1), width=7); d.line((cx - 16, cy + 16, cx + 16, cy - 16), fill=C(WHITE, 1), width=7)
+
+
 def s_info(d, t):
     T(d, (L, 336), 'DRIFT, EXPLAINED', M(26, 800), BUOY, 1, 'lm')
-    T(d, (L, 364), 'THE WORLD MOVES ON.', fit(D, 'THE WORLD MOVES ON.', R - L, 86), SAND, 1)
-    T(d, (L, 452), "THE AI DOESN'T.", fit(D, "THE AI DOESN'T.", R - L, 86), RED, 1)
-    para(d, DONE, 0, L, 566, "AI learns from a snapshot of the past. When real life changes, its answers slowly go off course.", S(40, 600), SAND, R - L, 52)
-    # the chart: planned course (dashed sand) vs. the real track (red), pushed by the current
-    y0 = 775; x0, x1 = L + 40, R - 60
-    d.ellipse((x0 - 16, y0 - 16, x0 + 16, y0 + 16), fill=C(BUOY, 1)); T(d, (x0 - 24, y0 + 40), 'TRAINED', M(22, 800), BUOY, 1, 'lm')
-    dashed(d, [(x0 + 20, y0), (x1, y0)], SAND, 0.9, w=5); T(d, (x1, y0 - 30), 'WHAT IT EXPECTS', M(22, 800), SAND, 1, 'rm')
-    track = [(x0 + 20 + k * (x1 - x0 - 60) / 40, y0 + 80 * ((k / 40) ** 1.8)) for k in range(41)]
-    d.line(track, fill=C(RED, 1), width=7, joint='curve'); bx, by = track[-1]; boat(d, bx + 6, by - 14, RED, 0.9)
-    T(d, (bx - 50, by + 6), 'WHAT REALLY HAPPENS', M(22, 800), RED, 1, 'rm')
-    for cx in (x0 + 250, x0 + 450):   # the current pushing it off course
-        pts = [(cx + 8 * math.sin(j / 3), y0 - 62 + j * 4.5) for j in range(13)]; d.line(pts, fill=C(TEAL, 0.9), width=4)
-        arrow(d, pts[-2][0], pts[-2][1], pts[-1][0], pts[-1][1] + 10, TEAL, 0.9, w=4, head=12)
-    T(d, (x0 + 350, y0 - 50), 'NEW HABITS', M(20, 800), TEAL, 1, 'mm')
-    y = card(d, 900, 'DATA DRIFT', TEAL, 'New kinds of questions.', '2020 panic buying: a stock-ordering AI had never seen a spike like it. Its forecasts broke.')
-    y = card(d, y + 16, 'CONCEPT DRIFT', BUOY, 'Same question, new answer.', 'Suddenly buying power tools used to look like fraud. In 2020, lots of honest shoppers did it.')
-    assert y < 1340, y
-    d.rounded_rectangle((L, 1350, R, 1450), 22, fill=RED)
-    T(d, (L + 30, 1376), 'In a 2022 study, AI got worse over time in 91% of tests.', fit(lambda z: S(z, 800), 'In a 2022 study, AI got worse over time in 91% of tests.', R - L - 60, 36), WHITE, 1, 'lm')
-    T(d, (L + 30, 1424), 'The fix: keep checking it and retrain on fresh data.', fit(lambda z: S(z, 600), 'The fix: keep checking it and retrain on fresh data.', R - L - 60, 36), WHITE, 1, 'lm')
+    ft = fit(D, 'YOUR AI IS AN OLD MAP.', R - L, 100)
+    T(d, (L, 364), 'YOUR AI IS AN ', ft, SAND, 1); T(d, (L + tw('YOUR AI IS AN ', ft), 364), 'OLD MAP.', ft, RED, 1)
+    w = (R - L - 30) / 2; y = 530; h = 190
+    T(d, (L, 508), 'WHAT IT LEARNED', M(24, 800), BUOY, 1, 'lm'); T(d, (L + w + 30, 508), 'THE WORLD TODAY', M(24, 800), RED, 1, 'lm')
+    town(d, L, y, w, h, False); town(d, L + w + 30, y, w, h, True)
+    f = S(38, 500); fb = S(38, 800)
+    y = para(d, DONE, 0, L, 752, "A map shows the streets as they were when it was made. If a road closes later, the map still sends you down it.", f, SAND, R - L, 49)
+    y = para(d, DONE, 0, L, y + 18, "AI is the same. It learns patterns from past data. When people's habits change, its answers slowly get worse. That's drift.", fb, SAND, R - L, 49)
+    # one real case, told in full
+    y0 = y + 26; tag = 'REAL EXAMPLE: SPRING 2020'
+    body = ("Overnight, people shopped differently: bulk orders, toilet paper, power tools. "
+            "AI trained on normal years had never seen that. Stock-ordering systems guessed wrong, "
+            "and fraud checks had to be retuned because honest shoppers suddenly looked unusual.")
+    lines = wrap(body, S(36, 500), R - L - 60); h2 = 80 + len(lines) * 46 + 18
+    d.rounded_rectangle((L, y0, R, y0 + h2), 24, fill=DEEP + (225,), outline=C(TEAL, 1), width=3)
+    d.rounded_rectangle((L + 30, y0 + 20, L + 62 + tw(tag, M(24, 800)), y0 + 62), 21, fill=TEAL)
+    T(d, (L + 46, y0 + 41), tag, M(24, 800), DEEP, 1, 'lm')
+    for k, ln in enumerate(lines): T(d, (L + 30, y0 + 80 + k * 46), ln, S(36, 500), SAND, 1)
+    yb = y0 + h2 + 18
+    assert yb + 140 < 1630, yb
+    d.rounded_rectangle((L, yb, R, yb + 100), 22, fill=RED)
+    l1 = 'How common? In a 2022 study, AI got worse over time in 91% of tests.'
+    l2 = 'The fix: update the map. Keep checking the AI and retrain it on recent data.'
+    T(d, (L + 30, yb + 27), l1, fit(lambda z: S(z, 800), l1, R - L - 60, 34), WHITE, 1, 'lm')
+    T(d, (L + 30, yb + 73), l2, fit(lambda z: S(z, 600), l2, R - L - 60, 34), WHITE, 1, 'lm')
     src = 'SOURCES: VELA ET AL., SCIENTIFIC REPORTS 2022 · MIT TECHNOLOGY REVIEW 2020'
-    T(d, (L, 1468), src, fit(lambda z: M(z, 700), src, R - L, 20), FAINT, 1, 'lm')
+    T(d, (L, yb + 122), src, fit(lambda z: M(z, 700), src, R - L, 20), FAINT, 1, 'lm')
 
 SLIDES = [s_hook, s_info]
