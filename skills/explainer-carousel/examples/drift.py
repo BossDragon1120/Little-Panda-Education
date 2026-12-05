@@ -9,7 +9,8 @@ Sources (every fact on screen):
   - MIT Technology Review, "Our weird behavior during the pandemic is messing with AI models" (May 2020):
     toilet paper and face masks topped Amazon searches; forecasting and fraud systems trained on normal
     behaviour needed humans to step in. https://www.technologyreview.com/2020/05/11/1001563/
-  - Spam as the standard concept-drift example (spammers change tactics, so what spam looks like keeps changing).
+    Same article: a sauces supplier's ordering system "was never trained on a spike like this" (Pactera Edge);
+    Featurespace had to adjust its fraud models for a surge in garden-equipment and power-tool buying.
 Render (2 slides, below the usual 4-slide floor, because Dana asked for just a hook + infographic):
   MIN_SLIDES=2 python3 ../explainer_carousel.py drift.py --out out/drift
 """
@@ -156,8 +157,8 @@ def s_info(d, t):
         pts = [(cx + 8 * math.sin(j / 3), y0 - 62 + j * 4.5) for j in range(13)]; d.line(pts, fill=C(TEAL, 0.9), width=4)
         arrow(d, pts[-2][0], pts[-2][1], pts[-1][0], pts[-1][1] + 10, TEAL, 0.9, w=4, head=12)
     T(d, (x0 + 350, y0 - 50), 'NEW HABITS', M(20, 800), TEAL, 1, 'mm')
-    y = card(d, 900, 'DATA DRIFT', TEAL, 'The questions change.', '2020: toilet paper and masks topped searches. Forecasts built on normal years broke.')
-    y = card(d, y + 16, 'CONCEPT DRIFT', BUOY, 'The answer changes.', 'Scammers keep changing tricks, so what counts as spam keeps shifting.')
+    y = card(d, 900, 'DATA DRIFT', TEAL, 'New kinds of questions.', '2020 panic buying: a stock-ordering AI had never seen a spike like it. Its forecasts broke.')
+    y = card(d, y + 16, 'CONCEPT DRIFT', BUOY, 'Same question, new answer.', 'Suddenly buying power tools used to look like fraud. In 2020, lots of honest shoppers did it.')
     assert y < 1340, y
     d.rounded_rectangle((L, 1350, R, 1450), 22, fill=RED)
     T(d, (L + 30, 1376), 'In a 2022 study, AI got worse over time in 91% of tests.', fit(lambda z: S(z, 800), 'In a 2022 study, AI got worse over time in 91% of tests.', R - L - 60, 36), WHITE, 1, 'lm')
