@@ -71,7 +71,8 @@ def load(path):
     spec = importlib.util.spec_from_file_location('carousel', path)
     CAROUSEL = importlib.util.module_from_spec(spec); spec.loader.exec_module(CAROUSEL)
     n = len(CAROUSEL.SLIDES)
-    assert 4 <= n <= 10, f'{n} slides: keep a carousel to 4-10 slides'
+    lo = int(os.environ.get('MIN_SLIDES', 4))   # MIN_SLIDES=2 only when Dana asks for a short hook + infographic post
+    assert lo <= n <= 10, f'{n} slides: keep a carousel to {lo}-10 slides'
     ce.build_static()
 
 
