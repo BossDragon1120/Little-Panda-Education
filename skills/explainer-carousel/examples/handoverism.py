@@ -20,7 +20,7 @@ Render (2 slides, below the usual 4-slide floor, because Dana asked for just a h
   MIN_SLIDES=2 python3 ../explainer_carousel.py handoverism.py --out out/handoverism
   MIN_SLIDES=2 python3 ../explainer_carousel.py handoverism.py --photo photo.jpg --out out/handoverism-photo
   Dana's photo (golden-hour church; crop slid right to hide parked cars):
-  CROP_X=0.85 MIN_SLIDES=2 python3 ../explainer_carousel.py handoverism.py --photo ../../../assets/photos/church-golden-hour.jpg --out out/handoverism-church
+  PALETTE=church CROP_X=0.85 MIN_SLIDES=2 python3 ../explainer_carousel.py handoverism.py --photo ../../../assets/photos/church-golden-hour.jpg --out out/handoverism-church
 """
 import os
 from explainer_carousel import *
@@ -32,13 +32,26 @@ L, R = 70, 1010   # content edges for this look
 
 
 BG = os.environ.get('BG')
+GLASS_TXT = PAPER; TITLE_ACC = BRASS; BAR = BRASS; KEY = BRASS; SEAT_TXT = BRASS; GLASS_A = 160
 if BG and os.path.exists(BG):   # accents and plate tint come from the photo itself (skill helper)
     _pc = photo_colors(BG); BRASS, COOL, ASPH2 = _pc['accent'], _pc['accent2'], _pc['dark']
+    TITLE_ACC = BAR = KEY = SEAT_TXT = BRASS
+if os.environ.get('PALETTE') == 'church':
+    # Dana's golden-hour church photo, light version: blush frosted glass, colours sampled from the photo
+    # (pink Victorian, magenta geraniums, gold bell tower, evening sky), plum text for contrast.
+    ASPH2 = (252, 224, 220); GLASS_A = 215            # light blush glass
+    GLASS_TXT = (78, 32, 50); MUTE = (142, 96, 108)   # plum text on the glass
+    PAPER = (255, 248, 244); INK2 = (66, 28, 44)      # cards: near-white with plum ink
+    STAMP = (196, 40, 98)                             # geranium magenta
+    TITLE_ACC = (196, 82, 104)                        # deep rose for big type on the glass
+    BAR = (244, 186, 176); BRASS = (226, 140, 140)    # pink Victorian, lighter and mid
+    KEY = (214, 164, 86); SEAT_TXT = (240, 196, 120)  # bell-tower gold
+    COOL = (160, 178, 208)                            # evening sky
 
 
 def base():
     if BG and os.path.exists(BG):
-        return photo_glass(BG, THEME_BOX_HERE, int(os.environ.get('PLATE_A', 160)),
+        return photo_glass(BG, THEME_BOX_HERE, int(os.environ.get('PLATE_A', GLASS_A)),
                            crop=(float(os.environ.get('CROP_X', 0.5)), float(os.environ.get('CROP_Y', 0.5))), tint=ASPH2, outline=BRASS)
     bg = Image.new('RGB', (W, H)); d = ImageDraw.Draw(bg)
     for y in range(H):   # garage concrete: lighter in the middle, like an overhead lamp
@@ -57,11 +70,11 @@ def base():
 
 
 def chrome(d, i, n):
-    T(d, (L, 250), 'AI CONCEPTS', M(30, 800), PAPER, 1, 'lm')
-    T(d, (R, 250), f'TICKET {i + 1:02d}/{n:02d}', M(24, 700), BRASS, 1, 'rm')
+    T(d, (L, 250), 'AI CONCEPTS', M(30, 800), GLASS_TXT, 1, 'lm')
+    T(d, (R, 250), f'TICKET {i + 1:02d}/{n:02d}', M(24, 700), TITLE_ACC, 1, 'rm')
     seg = (R - L) / n
     for k in range(n):   # progress as a row of ticket stubs
-        d.rounded_rectangle((L + k * seg + 4, 284, L + (k + 1) * seg - 4, 298), 7, fill=C(BRASS if k <= i else MUTE, 1 if k <= i else 0.35))
+        d.rounded_rectangle((L + k * seg + 4, 284, L + (k + 1) * seg - 4, 298), 7, fill=C(TITLE_ACC if k <= i else MUTE, 1 if k <= i else 0.35))
     # the swipe cue is the big button on the hook slide, so chrome draws none
 
 
@@ -97,8 +110,8 @@ def s_hook(d, t):
         T(d, (L + 40, y), ln, fit(D, ln, R - L - 80, 150), col, 1); y += 150
     T(d, (L + 40, y + 30), 'Some people in AI say yes.', S(48, 700), INK2, 1)
     T(d, (L + 40, y + 92), 'It has a name.', S(48, 800), STAMP, 1)
-    key(d, R - 210, y + 122, BRASS, 1.3)
-    d.rounded_rectangle((L, 1330, L + 470, 1400), 35, fill=BRASS)
+    key(d, R - 210, y + 122, KEY, 1.3)
+    d.rounded_rectangle((L, 1330, L + 470, 1400), 35, fill=BAR)
     T(d, (L + 36, 1365), 'SWIPE FOR IT', M(30, 800), INK2, 1, 'lm'); arrow(d, L + 330, 1365, L + 430, 1365, INK2, 1, w=6, head=18)
 
 
@@ -110,7 +123,7 @@ def car(d, x, y, w, h):
     # front row: driver = AI
     fx, fy = x + 25, y + 84
     d.rounded_rectangle((fx, fy, fx + sw, fy + 90), 16, fill=C(INK2, 1))
-    T(d, (fx + sw / 2, fy + 54), 'AI', D(52), BRASS, 1, 'mm')
+    T(d, (fx + sw / 2, fy + 54), 'AI', D(52), SEAT_TXT, 1, 'mm')
     wx, wy = fx + sw / 2, fy - 2   # steering wheel in front of the AI's seat
     d.ellipse((wx - 22, wy - 22, wx + 22, wy + 22), fill=C(PAPER, 1), outline=C(INK2, 1), width=7); d.line((wx - 22, wy, wx + 22, wy), fill=C(INK2, 1), width=5)
     d.rounded_rectangle((fx + sw + 20, fy, fx + 2 * sw + 20, fy + 90), 16, outline=C(INK2, 0.5), width=3)
@@ -125,16 +138,16 @@ def car(d, x, y, w, h):
 
 
 def s_info(d, t):
-    T(d, (L, 322), 'HANDOVERISM, EXPLAINED', M(26, 800), BRASS, 1, 'lm')
+    T(d, (L, 322), 'HANDOVERISM, EXPLAINED', M(26, 800), TITLE_ACC, 1, 'lm')
     ft = fit(D, 'WE RIDE. AI STEERS.', R - L, 96)
-    T(d, (L, 346), 'WE RIDE. ', ft, PAPER, 1); T(d, (L + tw('WE RIDE. ', ft), 346), 'AI STEERS.', ft, BRASS, 1)
+    T(d, (L, 346), 'WE RIDE. ', ft, GLASS_TXT, 1); T(d, (L + tw('WE RIDE. ', ft), 346), 'AI STEERS.', ft, TITLE_ACC, 1)
     # car on the left, the plain definition on the right
     cw, ch = 330, 345; cy = 478
     car(d, L, cy, cw, ch)
     tx = L + cw + 36; mw = R - tx
     f = S(37, 500); fb = S(37, 800)
-    yy = para(d, DONE, 0, tx, cy + 4, "Handoverism is the idea that humans survive the age of AI, but let AI decide where our future goes.", fb, PAPER, mw, 47)
-    para(d, DONE, 0, tx, yy + 14, "Like riding in the back seat for good: you're safe, but someone else picks the road.", f, PAPER, mw, 47)
+    yy = para(d, DONE, 0, tx, cy + 4, "Handoverism is the idea that humans survive the age of AI, but let AI decide where our future goes.", fb, GLASS_TXT, mw, 47)
+    para(d, DONE, 0, tx, yy + 14, "Like riding in the back seat for good: you're safe, but someone else picks the road.", f, GLASS_TXT, mw, 47)
     # one real case, told in full
     y0 = cy + ch + 22; tag = 'A SMALL REAL VERSION: KINGSLAND, GEORGIA'
     body = ("The city manager used ChatGPT in almost 2,000 chats over three years, including to write local laws. "
@@ -148,7 +161,7 @@ def s_info(d, t):
     for k, ln in enumerate(lines): T(d, (L + 30, y0 + 78 + k * 44), ln, fs, INK2, 1)
     yb = y0 + h2 + 14
     assert yb + 140 <= THEME_BOX_HERE[3], yb   # sources line must stay inside the box
-    d.rounded_rectangle((L, yb, R, yb + 104), 22, fill=C(BRASS, 1))
+    d.rounded_rectangle((L, yb, R, yb + 104), 22, fill=C(BAR, 1))
     l1 = "Critics' worry: no robot takeover, just one \"yes\" at a time."
     l2 = 'The big question: should people keep the wheel?'
     T(d, (L + 30, yb + 29), l1, fit(lambda z: S(z, 800), l1, R - L - 60, 36), INK2, 1, 'lm')
