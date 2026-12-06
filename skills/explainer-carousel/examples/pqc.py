@@ -98,7 +98,7 @@ def chrome(d, i, n):
     for k in range(n): d.rounded_rectangle((L + k * seg + 4, 288, L + (k + 1) * seg - 4, 296), 4, fill=C(GOLD if k <= i else FAINT, 1 if k <= i else 0.35))
 
 
-META = {'series': 'TECH, EXPLAINED', 'output': 'out/pqc', 'base': base, 'chrome': chrome, 'box': (30, 200, 1050, 1670)}
+META = {'series': 'TECH, EXPLAINED', 'output': 'out/pqc', 'base': base, 'chrome': chrome, 'box': (30, 200, 1050, 1660)}
 
 
 def s_hook(d, t):
@@ -117,49 +117,34 @@ def s_hook(d, t):
 
 
 def s_info(d, t):
-    T(d, (L, 336), 'POST-QUANTUM CRYPTOGRAPHY', M(26, 800), GOLD, 1, 'lm')
-    ft = fit(D, 'NEW LOCKS, NEW MATH.', R - L, 104)
-    T(d, (L, 362), 'NEW LOCKS, ', ft, ICE, 1); T(d, (L + tw('NEW LOCKS, ', ft), 362), 'NEW MATH.', ft, CYAN, 1)
-    f = S(37, 500); fb = S(37, 800)
-    y = para(d, DONE, 0, L, 522, "The little padlock next to a website's address uses a math puzzle. Normal computers would need far too long to crack it.", f, ICE, R - L, 46)
-    y = para(d, DONE, 0, L, y + 10, "A big enough quantum computer could solve it fast, like a master key. Post-quantum cryptography swaps in new puzzles it isn't known to crack, and they run on the phones we already have.", fb, ICE, R - L, 46)
+    T(d, (L, 336), 'POST-QUANTUM CRYPTOGRAPHY', M(30, 800), GOLD, 1, 'lm')
+    ft = fit(D, 'NEW LOCKS, NEW MATH.', R - L, 112)
+    T(d, (L, 366), 'NEW LOCKS, ', ft, ICE, 1); T(d, (L + tw('NEW LOCKS, ', ft), 366), 'NEW MATH.', ft, CYAN, 1)
+    f = S(44, 500); fb = S(44, 800)
+    y = para(d, DONE, 0, L, 534, "The little padlock next to a website's address uses a math puzzle. Normal computers would take ages to crack it.", f, ICE, R - L, 55)
+    y = para(d, DONE, 0, L, y + 16, "A big enough quantum computer could solve it fast, like a master key. Post-quantum cryptography swaps in new puzzles it isn't known to crack, and they run on the phones we already have.", fb, ICE, R - L, 55)
     # why now: steal now, open later
-    y0 = y + 22; tag = 'WHY NOW: STEAL NOW, OPEN LATER'
+    y0 = y + 30; tag = 'WHY NOW: STEAL NOW, OPEN LATER'
     body = ("Spies can copy locked data today and store it until a quantum computer can open it. "
-            "So Apple added the new locks to iMessage in 2024.")
-    fs = S(35, 600); lines = wrap(body, fs, R - L - 60); h2 = 76 + len(lines) * 44 + 14
-    d.rounded_rectangle((L, y0, R, y0 + h2), 22, fill=VIO)
-    d.rounded_rectangle((L + 30, y0 + 18, L + 62 + tw(tag, M(24, 800)), y0 + 58), 20, fill=DEEP)
-    T(d, (L + 46, y0 + 38), tag, M(24, 800), VIO, 1, 'lm')
-    for k, ln in enumerate(lines): T(d, (L + 30, y0 + 76 + k * 44), ln, fs, DEEP, 1)
-    # how close: qubits today vs needed
-    yc = y0 + h2 + 16; tag2 = 'HOW CLOSE? NOT YET'
-    body2 = "Quantum bits a machine would need to crack a common lock in about a week (Google, 2025):"
-    fs2 = S(33, 500); l2s = wrap(body2, fs2, R - L - 60); bh = 62; h3 = 74 + len(l2s) * 42 + 2 * bh + 12
-    d.rounded_rectangle((L, yc, R, yc + h3), 22, fill=DEEP + (225,), outline=C(CYAN, 1), width=3)
-    d.rounded_rectangle((L + 30, yc + 18, L + 62 + tw(tag2, M(24, 800)), yc + 58), 20, fill=CYAN)
-    T(d, (L + 46, yc + 38), tag2, M(24, 800), DEEP, 1, 'lm')
-    for k, ln in enumerate(l2s): T(d, (L + 30, yc + 74 + k * 42), ln, fs2, ICE, 1)
-    yb = yc + 74 + len(l2s) * 42 + 6; bx0, bx1 = L + 250, R - 250
-    for k, (lab, frac, val, col) in enumerate((('TODAY', 0.0015, '100-1,000', GOLD), ('NEEDED', 1.0, '~1,000,000', VIO))):
-        yy = yb + k * bh
-        T(d, (L + 30, yy + 28), lab, M(26, 800), col, 1, 'lm')
-        d.rounded_rectangle((bx0, yy + 8, bx1, yy + 48), 12, fill=C(FAINT, 0.18))
-        d.rounded_rectangle((bx0, yy + 8, max(bx0 + 14, bx0 + (bx1 - bx0) * frac), yy + 48), 12, fill=C(col, 1))
-        T(d, (R - 30, yy + 28), val, M(30, 800), col, 1, 'rm')
+            "That is why Apple put new locks in iMessage in 2024.")
+    fs = S(42, 600); lines = wrap(body, fs, R - L - 60); h2 = 86 + len(lines) * 53 + 18
+    d.rounded_rectangle((L, y0, R, y0 + h2), 24, fill=VIO)
+    d.rounded_rectangle((L + 30, y0 + 20, L + 62 + tw(tag, M(28, 800)), y0 + 66), 23, fill=DEEP)
+    T(d, (L + 46, y0 + 43), tag, M(28, 800), VIO, 1, 'lm')
+    for k, ln in enumerate(lines): T(d, (L + 30, y0 + 86 + k * 53), ln, fs, DEEP, 1)
     # timeline
-    yt = yc + h3 + 64
-    T(d, (L, yt - 34), 'THE US PLAN (NIST, THE STANDARDS AGENCY)', M(22, 800), FAINT, 1, 'lm')
+    yt = y0 + h2 + 82
+    T(d, (L, yt - 42), 'THE US PLAN (NIST, THE STANDARDS AGENCY)', M(26, 800), FAINT, 1, 'lm')
     pts = (('2024', 'New locks\npublished', CYAN), ('2030', 'Old locks\nphased out', GOLD), ('2035', 'Old locks\nretired', VIO))
-    d.line((L + 20, yt, R - 20, yt), fill=C(FAINT, 0.6), width=3)
+    d.line((L + 20, yt, R - 20, yt), fill=C(FAINT, 0.6), width=4)
     for k, (yr, txt, col) in enumerate(pts):
         x = L + 20 + k * (R - L - 40) / 2; anc = ('lm', 'mm', 'rm')[k]
-        d.ellipse((x - 11, yt - 11, x + 11, yt + 11), fill=col)
-        T(d, (x, yt + 40), yr, M(30, 800), col, 1, anc)
-        for j, ln in enumerate(txt.split('\n')): T(d, (x, yt + 80 + j * 36), ln, S(30, 600), ICE, 1, anc)
-    assert yt + 190 < 1670, yt
-    src = 'SOURCES: NIST 2024, IR 8547 · APPLE 2024 · GOOGLE 2025'
-    T(d, (L, yt + 170), src, fit(lambda z: M(z, 700), src, R - L, 20), FAINT, 1, 'lm')
+        d.ellipse((x - 13, yt - 13, x + 13, yt + 13), fill=col)
+        T(d, (x, yt + 46), yr, M(38, 800), col, 1, anc)
+        for j, ln in enumerate(txt.split('\n')): T(d, (x, yt + 96 + j * 44), ln, S(38, 600), ICE, 1, anc)
+    src = 'SOURCES: NIST 2024, IR 8547 · APPLE 2024'
+    T(d, (L, yt + 206), src, M(22, 700), FAINT, 1, 'lm')
+    assert yt + 222 < META['box'][3], yt + 222
 
 
 SLIDES = [s_hook, s_info]
