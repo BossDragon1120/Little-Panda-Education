@@ -26,9 +26,18 @@ INKD, DEEP, ICE, VIO, CYAN, GOLD, FAINT = (24, 26, 58), (8, 9, 24), (240, 242, 2
 L, R = 70, 1010
 
 
+if os.environ.get('PALETTE') == 'victorian':
+    # Dana's Victorian photo (red brick + navy siding, white ornate trim, wreath balcony): navy glass from
+    # the siding, trim white text, brick red for the quantum threat, sky blue for the new locks, brass labels
+    DEEP, ICE, VIO, CYAN, GOLD, FAINT = (24, 30, 50), (250, 247, 240), (232, 128, 104), (164, 204, 248), (236, 200, 132), (176, 184, 204)
+
+
 def base():
     global DEEP, ICE, VIO, CYAN, GOLD
     p = os.environ.get('BG')
+    crop = (float(os.environ.get('CROP_X', 0.5)), float(os.environ.get('CROP_Y', 0.5)))
+    if p and os.path.exists(p) and os.environ.get('PALETTE') == 'victorian':
+        return photo_glass(p, META['box'], int(os.environ.get('PLATE_A', 190)), crop, DEEP, GOLD)
     if p and os.path.exists(p):
         pc = photo_colors(p); DEEP, ICE, VIO, CYAN = pc['dark'], pc['text'], pc['accent'], pc['accent2']
         crop = (float(os.environ.get('CROP_X', 0.5)), float(os.environ.get('CROP_Y', 0.5)))
