@@ -19,6 +19,7 @@ Render (2 slides):
   MIN_SLIDES=2 python3 ../explainer_carousel.py pqc.py --photo /path/photo.jpg --out out/pqc-photo
 """
 import os
+from PIL import ImageOps
 from explainer_carousel import *
 
 # midnight, ice white, quantum violet (threat), cyan (new locks), brass gold, faint
@@ -30,12 +31,28 @@ if os.environ.get('PALETTE') == 'victorian':
     # Dana's Victorian photo (red brick + navy siding, white ornate trim, wreath balcony): navy glass from
     # the siding, trim white text, brick red for the quantum threat, sky blue for the new locks, brass labels
     DEEP, ICE, VIO, CYAN, GOLD, FAINT = (24, 30, 50), (250, 247, 240), (232, 128, 104), (164, 204, 248), (236, 200, 132), (176, 184, 204)
+if os.environ.get('PALETTE') == 'fortmason':
+    # Dana's foggy Fort Mason photo (Golden Gate in fog, red roofs, cream piers, jade water), light version:
+    # fog-cream glass, deep slate-green text, roof red for the quantum threat, water jade for the new locks
+    DEEP, ICE, VIO, CYAN, GOLD, FAINT = (247, 244, 236), (28, 42, 40), (178, 62, 44), (30, 116, 100), (150, 104, 40), (112, 122, 118)
+
+
+def trimmed(p):
+    """TOP_CUT / BOTTOM_CUT (fractions) trim the photo before it's fitted, which zooms in: used to lift the
+    bridge above the panel and push clutter (a parked truck) out of frame."""
+    tc, bc = float(os.environ.get('TOP_CUT', 0)), float(os.environ.get('BOTTOM_CUT', 0))
+    if not (tc or bc): return p
+    im = ImageOps.exif_transpose(Image.open(p)).convert('RGB')
+    im = im.crop((0, int(im.height * tc), im.width, int(im.height * (1 - bc))))
+    out = '/tmp/pqc-bg-trimmed.jpg'; im.save(out, quality=95); return out
 
 
 def base():
     global DEEP, ICE, VIO, CYAN, GOLD
     p = os.environ.get('BG')
     crop = (float(os.environ.get('CROP_X', 0.5)), float(os.environ.get('CROP_Y', 0.5)))
+    if p and os.path.exists(p) and os.environ.get('PALETTE') == 'fortmason':
+        return photo_glass(trimmed(p), META['box'], int(os.environ.get('PLATE_A', 210)), crop, DEEP, VIO)
     if p and os.path.exists(p) and os.environ.get('PALETTE') == 'victorian':
         return photo_glass(p, META['box'], int(os.environ.get('PLATE_A', 190)), crop, DEEP, GOLD)
     if p and os.path.exists(p):
